@@ -8,11 +8,15 @@ import os
 from os import path
 from sys import version_info as python_version
 
+from docutils import nodes
+from sphinx import addnodes
 from sphinx import version_info as sphinx_version
 from sphinx.util.logging import getLogger
+from sphinx.writers.html5 import HTML5Translator
 
+from nccoe_rtd_theme.directives.kaltura import kalturaVideoDirective
 
-__version__ = '0.4.12'
+__version__ = '1.0.3'
 __version_full__ = __version__
 
 logger = getLogger(__name__)
@@ -51,10 +55,48 @@ def config_initiated(app, config):
         )
 
 
+KALTURA_PLAYER_JS = "https://cdnapisec.kaltura.com/p/684682/embedPlaykitJs/uiconf_id/55674542"
+
+
+def add_kaltura_player(app, pagename, templatename, context, doctree):
+    """Add the Kaltura player scripts to pages with a kaltura-video directive.
+
+    Calling add_js_file from html-page-context adds the file to that page only.
+    """
+    if doctree is None:
+        return
+    if any('kaltura-video-player' in node.astext() for node in doctree.findall(nodes.raw)):
+        app.add_js_file(KALTURA_PLAYER_JS)
+        app.add_js_file("js/kaltura.js")
+
+
 def extend_html_context(app, pagename, templatename, context, doctree):
      # Add ``sphinx_version_info`` tuple for use in Jinja templates
      context['sphinx_version_info'] = sphinx_version
 
+
+class NCCOEHTML5Translator(HTML5Translator):
+    """HTML translator with accessible toctree support."""
+
+    def visit_title(self, node):
+        if (
+            isinstance(node.parent, addnodes.compact_paragraph) and
+            node.parent.get("toctree")
+        ):
+            self.body.append(
+                self.starttag(
+                    node,
+                    "p",
+                    "",
+                    CLASS="caption",
+                    ROLE="heading",
+                    **{"aria-level": "2"},
+                )
+            )
+            self.body.append('<span class="caption-text">')
+            self.context.append("</span></p>\n")
+        else:
+            super().visit_title(node)
 
 
 # See http://www.sphinx-doc.org/en/stable/theming.html#distribute-your-theme-as-a-python-package
@@ -81,6 +123,15 @@ def setup(app):
 
     # Register the theme that can be referenced without adding a theme path
     app.add_html_theme('nccoe_rtd_theme', path.abspath(path.dirname(__file__)))
+
+    app.set_translator('html', NCCOEHTML5Translator, override=True)
+
+    app.add_directive('kaltura-video', kalturaVideoDirective)
+
+    # Site change: upstream adds the Kaltura player to every page (and
+    # references a js/kaltura.js it does not ship). Load the player and
+    # static/js/kaltura.js only on pages that embed a video instead.
+    app.connect("html-page-context", add_kaltura_player)
 
     app.connect('config-inited', config_initiated)
 

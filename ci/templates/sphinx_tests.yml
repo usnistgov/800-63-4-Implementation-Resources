@@ -4,7 +4,9 @@ variables:
   PUBLIC_BUILDDIR: "public/test-build"
 
 .sphinx_common:
-  image: python:latest
+  # Pinned: python:latest moved to 3.15, which watchfiles (via
+  # sphinx-autobuild) cannot build for yet. Matches the GitHub workflow.
+  image: python:3.12
   stage: test
   variables:
     PIP_NO_CACHE_DIR: "off"

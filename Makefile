@@ -9,7 +9,15 @@ BUILDDIR      = public
 help:
 	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 
-.PHONY: help Makefile clean html
+.PHONY: help Makefile clean html dirm-tool
+
+# Rebuild the DIRM Tool from its repo and copy its builds (the <dirm-tool>
+# embed and the single-file page) into source/_extra/dirm/tool/. Override with
+#   make dirm-tool DIRM_REF=v1.0.0 DIRM_REPO=/path/to/DIRM-Tool-Development-Space
+# DIRM_REF=working-tree builds uncommitted DIRM changes for a local preview.
+DIRM_REF ?= origin/dev
+dirm-tool:
+	DIRM_REPO="$(DIRM_REPO)" scripts/update-dirm-tool.sh "$(DIRM_REF)"
 
 # Clean target to remove the build directory
 clean:

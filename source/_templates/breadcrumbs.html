@@ -1,0 +1,14 @@
+{%- extends "!breadcrumbs.html" %}
+{#- The theme's right-hand slot (e.g. its pdf_url "View PDF" link) renders on
+    every page. On the DIRM Tool page (dirm/app), the right end of the breadcrumb row also
+    links to the tool on its own page (full screen) and to the single-file
+    download. Styles: .dirm-tool-links in _static/custom.css. -#}
+{%- block breadcrumbs_aside %}
+  {{- super() }}
+  {%- if pagename == 'dirm/app' %}
+      <li class="dirm-tool-links">
+        <a href="tool/" title="Open the tool full screen" aria-label="Open the tool full screen"><span class="fa fa-expand" aria-hidden="true"></span></a>
+        <a href="tool/index.html" download="DIRM-Tool.html" title="Download the tool to use offline" aria-label="Download the tool to use offline"><span class="fa fa-download" aria-hidden="true"></span></a>
+      </li>
+  {%- endif %}
+{%- endblock %}

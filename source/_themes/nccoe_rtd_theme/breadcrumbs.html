@@ -30,6 +30,9 @@
     {%- endblock %}
     {%- block breadcrumbs_aside %}
       <li class="wy-breadcrumbs-aside">
+        {%- if theme_pdf_url %}
+          <a href="{{ pathto(theme_pdf_url, 1) }}" rel="nofollow"> {{ _('View PDF') }}</a>
+        {%- endif %}
         {%- if hasdoc(pagename) and display_vcs_links %}
           {%- if display_github %}
             {%- if check_meta and 'github_url' in meta %}
@@ -53,8 +56,14 @@
               <a href="https://{{ gitlab_host|default("gitlab.com") }}/{{ gitlab_user }}/{{ gitlab_repo }}/{{ theme_vcs_pageview_mode or "blob" }}/{{ gitlab_version }}{{ conf_py_path }}{{ pagename }}{{ page_source_suffix }}" class="fa fa-gitlab"> {{ _('Edit on GitLab') }}</a>
             {%- endif %}
           {%- elif show_source and source_url_prefix %}
+            {%- if theme_pdf_url %}
+              <span class="viewlink-separator"> | </span>
+            {%- endif %}
             <a href="{{ source_url_prefix }}{{ pagename }}{{ page_source_suffix }}">{{ _('View page source') }}</a>
           {%- elif show_source and has_source and sourcename %}
+            {%- if theme_pdf_url %}
+              <span class="viewlink-separator"> | </span>
+            {%- endif %}
             <a href="{{ pathto('_sources/' + sourcename, true)|e }}" rel="nofollow"> {{ _('View page source') }}</a>
           {%- endif %}
         {%- endif %}

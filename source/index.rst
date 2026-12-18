@@ -124,6 +124,7 @@ What you'll find here
       :link: faqs/
 
       .. rst-class:: icon
+
       ?
       
       FAQs
@@ -135,6 +136,7 @@ What you'll find here
       :link: conformance/criteria.html
 
       .. rst-class:: icon
+
       ✓
       
       Conformance criteria
@@ -146,6 +148,7 @@ What you'll find here
       :link: dirm/
 
       .. rst-class:: icon
+
       ⚙
       
       Implementation tools
@@ -157,6 +160,7 @@ What you'll find here
       :link: blogs/
 
       .. rst-class:: icon
+
       ★
       
       Blog Posts
@@ -168,6 +172,7 @@ What you'll find here
       :link: webinars/
 
       .. rst-class:: icon
+
       📅
       
       Webinars
@@ -179,6 +184,7 @@ What you'll find here
       :link: comments/
 
       .. rst-class:: icon
+
       📨
   
       Comments
@@ -197,6 +203,7 @@ What you'll find here
    dirm/index
    scw/*
    authenticator/*
+   account-recovery/*
    webinars/*
    blogs/*
    comments/*

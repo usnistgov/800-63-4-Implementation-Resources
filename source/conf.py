@@ -54,6 +54,9 @@ html_favicon = "_static/img/favicon.ico"
 html_theme = "nccoe_rtd_theme"
 html_theme_path = [os.path.abspath("_themes")]
 html_static_path = ['_static']
+# Copied verbatim into the build root: _extra/dirm/tool/index.html is the
+# single-file DIRM Tool, served at dirm/tool/ (see scripts/update-dirm-tool.sh).
+html_extra_path = ['_extra']
 html_theme_options = {
     'logo_only': False,
     'prev_next_buttons_location': 'bottom',
@@ -70,6 +73,11 @@ html_theme_options = {
     'includehidden': True,
     'titles_only': False,
     'project_page': '/',
+}
+# Read by the theme's layout.html. The comment-capture panel (pages whose
+# source has ".. meta:: :comments: on") emails comments to this address.
+html_context = {
+    "email": "dig-comments@nist.gov",
 }
 html_css_files = [
     "custom.css"
