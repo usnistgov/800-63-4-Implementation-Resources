@@ -81,26 +81,63 @@ SP 800-63A - Identity proofing and enrollment
 
 .. faq-entry:: What is the difference between authoritative and credible sources? What are some examples of authoritative and credible sources?
 
-   **A:** Authoritative sources are organizations that issue evidence and attributes, or
-   third-party organizations that have direct access to the issuing source of such evidence and
-   associated attributes. Direct access implies that a non-issuing source have access to up-to-date
-   attributes and status information about evidence.
+   **A:** The distinction between **authoritative sources** and **credible sources** depends on
+   their relationship to the original issuing entity of the data, how they ensure the accuracy of
+   their data, and their regulatory environment. **Authoritative sources** are the direct keepers
+   of the primary record, whereas **credible sources** act as reliable validators that use
+   multi-source correlation or trace their data back to those primary records.
 
-   Examples of authoritative sources of identity evidence are state DMVs for driver's licenses,
-   The US State Department of Passports, and SSA for Social Security Numbers and associated data.
-   Examples of authoritative sources that are not issuers but maintain direct access to issuing
-   source data include:
+   **1. Authoritative Sources**
 
-   - The American Association of Motor Vehicle Administrators (AAMVA) whose License Data
-     Verification System (DLDV) provides mediated access to participating state DMV data.
-   - Entities that participate in the Social Security Administrations Electronic Consent Based
-     Social Security Number Verification program. Such organizations can query the SSA's data set
-     directly for social security number data.
+   An **authoritative source** is either the **original issuing source** of the identity evidence
+   or attributes, or an entity that has **direct access** to the information maintained by those
+   issuing sources [NIST SP 800-63A-4, Sec. 2.4.2.4].
 
-   A credible source has access to attribute information that can be traced to an authoritative
-   source or maintains identity attribute information obtained from multiple sources that is
-   correlated for accuracy, consistency, and currency. Examples of credible sources include credit
-   bureaus, such as TransUnion, Equifax, and Experian, and data services such as LexisNexis.
+   - **Trust & Traceability:** They provide a very high degree of confidence because they
+     represent the origin of the records or data [NIST SP 800-63A-4 Glossary. Authoritative
+     source definition].
+   - **Examples:** The Social Security Administration (SSA) for Social Security numbers, state
+     departments of motor vehicles (DMVs) for driver's license data, the American Association of
+     Motor Vehicle Administrators' Driver's License Data Verification (DLDV) Service (which acts
+     as an authoritative gateway by directly checking against DMV records), or entities that
+     participate in SSA's Electronic Consent Based Social Security Number Verification program
+     (such organizations can query the SSA's data set directly for SSN data).
+
+   **2. Credible Sources**
+
+   A **credible source** is an entity that can provide, or confirm the authenticity, accuracy, and
+   currency of, identity evidence and attribute information but does **not** have a direct
+   pipeline to the issuing source [NIST SP 800-63A-4, Sec. 2.4.2.4].
+
+   - **Trust & Traceability:** Instead of accessing the issuer's data set, they validate
+     attributes using information that can be traced back to an authoritative source [NIST SP
+     800-63A-4 Glossary. Credible source definition]. Alternatively, they aggregate identity data
+     from multiple independent sources and correlate it to check for accuracy, consistency, and
+     currency. They are typically private sector or commercial entities subject to strict
+     regulatory oversight.
+   - **Examples:** Credit bureaus such as TransUnion or Equifax, financial reporting
+     organizations governed by the Fair Credit Reporting Act (FCRA), or data services such as
+     LexisNexis that leverage large data sets to validate core attributes.
+
+   .. list-table:: Authoritative vs. Credible Sources
+      :header-rows: 1
+
+      * -
+        - Relationship to issuing entity
+        - Trust & Traceability
+        - Regulatory environment
+      * - Authoritative Source
+        - Is the original issuing source or has direct access to the information maintained by
+          those issuing sources.
+        - Originators of the evidence or data and have direct access to the databases that
+          maintain that information.
+        - Subject to strict federal and/or state regulations.
+      * - Credible Source
+        - Can provide identity evidence and attribute information or confirm its accuracy but is
+          not an original issuer and does not have direct access to the issuer's database.
+        - Information is cross-referenced against commercial databases that aggregate and
+          correlate data across multiple sources.
+        - Subject to strict federal and/or state regulations.
 
 .. faq-entry:: Must CSPs offer Trusted Referee services to be certified?
 
@@ -184,6 +221,34 @@ SP 800-63B - Authentication
    between the biometric sensor and verifier minimizes the potential for biometric injection
    attacks.
 
+.. faq-entry:: How have reauthentication requirements changed between SP 800-63B and SP 800-63B-4?
+
+   **A:** SP 800-63B, part of the former SP 800-63-3 document suite, had specific timing requirements
+   for reauthentication of ongoing authenticated sessions. Reauthentication was required more frequently
+   for sessions authenticated at higher AALs and for sessions that had not observed recent activity.
+   The rationale for these requirements is to limit the opportunity for an attacker to exploit an active
+   session by means such as stealing a device in use or taking over a session where the authenticated
+   user has stepped away. It also limits the opportunity for attackers to exploit an attack such
+   as “pass-the-cookies” where the attacker can obtain session secrets.
+
+   NIST received several comments that such fixed reauthentication times do not serve some usage
+   situations well. For example, user endpoints in restricted areas, where the threat of
+   passer-by attackers is minimal, should not suffer the usability impact of frequent reauthentication.
+   Other compensating controls that might be used to extend reauthentication timeouts include the
+   use of `Device Bound Session Credentials <https://w3c.github.io/webappsec-dbsc/>`_ to mitigate the exfiltration of session credentials such
+   as cookies and mobile device management to control inactivity timeouts at the device level. Session
+   analytics to detect potential fraud may also be considered as a mitigating factor to extend reauthentication.
+
+   Accordingly, SP 800-63B-4 has adopted a considerably more flexible set of reauthentication requirements.
+   Agencies are now required to establish and document specific reauthentication timeouts based on risk-based
+   decisions. There is no longer a “one size fits all” approach to reauthentication requirements,
+   although recommended timeouts are provided in the description of each AAL. The sole exception to this
+   is that the overall timeout at AAL3 must not be greater than 12 hours.
+
+   SP 800-63B-4 Sec. 5.2 also defines specific terminology for reauthentication timeouts as overall
+   timeouts and inactivity timeouts. It also clarifies the role of the identity provider (IdP) and
+   the relying party (RP) in reauthentication when federated authentication is used, making the
+   relying party authoritative as to when a timeout has expired.
 
 .. _sp-800-63c:
 

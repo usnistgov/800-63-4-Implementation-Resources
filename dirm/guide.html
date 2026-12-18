@@ -1,0 +1,955 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJSMY46M5C"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-RJSMY46M5C');
+    </script>
+    
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide &mdash; Digital Identity Guidelines Implementation Resources  documentation</title>
+  
+  
+  
+  
+  
+  
+
+  
+
+  <meta name="dcterms.title" content="User Guide">
+  
+
+  
+
+  
+
+  
+  
+  <meta name="dcterms.language" scheme="DCTERMS.RFC1766" content="EN-US">
+
+  <meta name="citation_title" content="User Guide">
+  
+  
+  
+  
+  <meta name="citation_language" content="en">
+  
+
+  
+
+  
+  
+
+  
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=04e341b8" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_collapse.css?v=226d88b4" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-2.3.0/datatables.min.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2746071f" />
+
+  <link rel="stylesheet" href="../_static/css/datatables.min.css">
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://cdn.datatables.net/v/dt/dt-2.3.0/datatables.min.js"></script>
+      <script src="../_static/activate_datatables.js"></script>
+      <script src="../_static/main.js?v=7dcb6183"></script>
+
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/d3.min.js"></script>
+    <script src="../_static/js/mermaid.min.js"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        mermaid.initialize({startOnLoad: true, securityLevel: 'loose'});
+      });
+    </script>
+    <script src="../_static/js/datatables.min.js"></script>
+    <script src="../_static/js/main.js"></script>
+    <link rel="stylesheet" href="../_static/css/leaveNotice.css">
+    <script src="../_static/js/jquery.leaveNotice-nist.js"></script>
+    <script src="../_static/js/applyLeaveNotice.js"
+            data-site-name="Digital Identity Guidelines Implementation Resources"></script>
+
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!document.querySelector('meta[name="comments"][content="on"]')) return;
+
+      var base = "../_static/";
+
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = base + 'css/annotator.min.css';
+      document.head.appendChild(css);
+
+      function loadCommentCapture() {
+        var c = document.createElement('script');
+        c.src = base + 'js/comment-capture.js';
+        c.setAttribute('data-email', "dig-comments@nist.gov");
+        c.setAttribute('data-site-name', "Digital Identity Guidelines Implementation Resources");
+        c.setAttribute('data-subject', "[Doc review] Digital Identity Guidelines Implementation Resources — {N} comments");
+        c.setAttribute('data-static-base', base);
+        c.setAttribute('data-export-html', "true");
+        c.setAttribute('data-export-csv', "true");
+        document.body.appendChild(c);
+      }
+
+      if (window.Annotator) {
+        loadCommentCapture();
+        return;
+      }
+
+      var a = document.createElement('script');
+      a.src = base + 'js/annotator-full.min.js';
+      a.onload = loadCommentCapture;
+      document.body.appendChild(a);
+    });
+    </script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Subscriber Controlled Wallets" href="../scw/index.html" />
+    <link rel="prev" title="DIRM Tool" href="app.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+  
+    <header class="nist-header" id="nist-header" role="banner">
+    
+        <a href="https://www.nist.gov/" title="National Institute of Standards and Technology"
+            class="nist-header__logo-link" rel="home">
+            <!-- <svg aria-hidden="true" class="nist-header__logo-icon" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                width="24" height="32" viewBox="0 0 24 32"> -->
+                <path
+                    d="M20.911 5.375l-9.482 9.482 9.482 9.482c0.446 0.446 0.446 1.161 0 1.607l-2.964 2.964c-0.446 0.446-1.161 0.446-1.607 0l-13.25-13.25c-0.446-0.446-0.446-1.161 0-1.607l13.25-13.25c0.446-0.446 1.161-0.446 1.607 0l2.964 2.964c0.446 0.446 0.446 1.161 0 1.607z">
+                </path>
+            </svg>
+            <svg class="nist-header__logo-image" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                viewBox="-237 385.7 109.7 29.3">
+                <title>Digital Identity Guidelines Implementation Resources</title>
+                <g>
+                    <path class="st0" d="M-231,415h-6v-23.1c0,0,0-4.4,4.4-5.8c4-1.3,6.6,1.3,6.6,1.3l19.7,21.3c1,0.6,1.4,0,1.4-0.6v-22h6.1V409
+              c0,1.9-1.6,4.4-4,5.3c-2.4,0.9-4.9,0.9-7.9-1.7l-18.5-20c-0.5-0.5-1.8-0.6-1.8,0.4L-231,415L-231,415z"></path>
+                    <path class="st0" d="M-195,386.1h6.1v20.7c0,2.2,1.9,2.2,3.6,2.2h26.8c1.1,0,2.4-1.3,2.4-2.7c0-1.4-1.3-2.8-2.5-2.8H-176
+              c-3,0.1-9.2-2.7-9.2-8.5c0-7.1,5.9-8.8,8.6-9h49.4v6.1h-12.3V415h-6v-22.9h-30.2c-2.9-0.2-4.9,4.7-0.2,5.4h18.6
+              c2.8,0,7.4,2.4,7.5,8.4c0,6.1-3.6,9-7.5,9H-185c-4.5,0-6.2-1.1-7.8-2.5c-1.5-1.5-1.7-2.3-2.2-5.3L-195,386.1
+              C-194.9,386.1-195,386.1-195,386.1z"></path>
+                </g>
+            </svg>
+        </a>
+    
+    </header>
+  
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+
+          
+          
+          <!-- <a class="nccoe-logo"  href="../index.html" aria-label="NIST | National Cybersecurity Center of Excellence (NCCoE)"> -->
+          
+            <!--?xml version="1.0" encoding="UTF-8" standalone="no"?--> 
+            <!--
+            <svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#"
+              xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg"
+              xmlns="http://www.w3.org/2000/svg" xml:space="preserve" enable-background="new 75 0 245 75"
+              viewBox="75 0 245 75" height="82.323px" width="273.268px" y="0px" x="0px" class="nccoe-logo-svg"
+              version="1.1">
+              <style type="text/css">
+                .nccoe-logo-svg .st0 {
+                  fill: #4F8BBE;
+                }
+
+                .nccoe-logo-svg .st1 {
+                  fill: none;
+                }
+
+                .nccoe-logo-svg .st2 {
+                  fill: #818286;
+                }
+
+                .nccoe-logo-svg .st3 {
+                  fill: #D3AF73;
+                }
+
+                .nccoe-logo-svg .st4 {
+                  fill: #E89824;
+                }
+
+                .nccoe-logo-svg .st5 {
+                  fill: #10659C;
+                }
+
+                .nccoe-logo-svg .st6 {
+                  fill: none;
+                  stroke: #000000;
+                  stroke-width: 1.0443;
+                  stroke-linecap: round;
+                  stroke-linejoin: round;
+                  stroke-miterlimit: 10;
+                }
+              </style>
+              <g>
+                <g>
+                  <path d="M79.1,51.4h-3.4V38.1c0,0,0-2.5,2.5-3.3c2.3-0.7,3.8,0.7,3.8,0.7l11.3,12.3c0.6,0.4,0.8,0,0.8-0.4V34.8h3.5V48
+          			c0,1.1-0.9,2.5-2.3,3.1c-1.3,0.5-2.8,0.5-4.6-1L80.1,38.5c-0.3-0.3-1-0.3-1,0.3V51.4L79.1,51.4z"></path>
+                  <path d="M99.8,34.8h3.5v11.9c0,1.3,1,1.3,2.1,1.3h15.4c0.6,0,1.4-0.8,1.4-1.5c0-0.8-0.7-1.6-1.4-1.6h-10c-1.7,0.1-5.3-1.5-5.3-4.9
+          			c0-4.1,3.4-5,4.9-5.2h28.4v3.5h-7.1v13.1h-3.4V38.3h-17.4c-1.7-0.1-2.8,2.7-0.1,3.1h10.7c1.6,0,4.3,1.4,4.3,4.8
+          			c0,3.5-2.1,5.2-4.3,5.2h-15.8c-2.6,0-3.5-0.6-4.5-1.5c-0.9-0.8-1-1.3-1.3-3.1V34.8L99.8,34.8z"></path>
+                </g>
+              </g> 
+              <rect x="158.3" y="42.8" class="st0" width="4.1" height="1"></rect>
+              <rect x="174" y="43" class="st0" width="16.8" height="0.5"></rect>
+              <path class="st1" d="M172.6,34.4c-4.9,0-8.9,4-8.9,8.9c0,4.9,4,8.9,8.9,8.9c2.8,0,5.4-1.3,7-3.4l-4.5-5.1c-0.3,1-1.3,1.8-2.4,1.8
+          	c-1.4,0-2.5-1.1-2.5-2.5s1.1-2.5,2.5-2.5c1.1,0,2,0.7,2.4,1.7l4.3-4.6C177.6,35.6,175.2,34.4,172.6,34.4z"></path>
+              <path class="st1" d="M172.6,29.5c-7.6,0-13.7,6.2-13.7,13.7S165,57,172.6,57c4.1,0,7.8-1.8,10.3-4.7l-1.7-1.9c-2.1,2.5-5.2,4-8.6,4
+          	c-6.2,0-11.3-5.1-11.3-11.3c0-6.2,5.1-11.3,11.3-11.3c3.3,0,6.3,1.4,8.4,3.7l1.6-1.7C180.1,31.2,176.5,29.5,172.6,29.5z">
+              </path>
+              <path class="st1" d="M172.1,25.1c-10,0-18.2,8.2-18.2,18.2c0,10,8.2,18.2,18.2,18.2c5.4,0,10.2-2.3,13.5-6l-2-2.2
+          	c-2.7,3-6.7,5-11.1,5c-8.3,0-15-6.7-15-15s6.7-15,15-15c4.3,0,8.1,1.8,10.8,4.7l2-2.1C182,27.3,177.3,25.1,172.1,25.1z">
+              </path>
+              <path class="st0" d="M172.6,52.1c-4.9,0-8.9-4-8.9-8.9c0-4.9,4-8.9,8.9-8.9c2.7,0,5,1.2,6.7,3l1.7-1.8c-2.1-2.3-5-3.7-8.4-3.7
+          	c-6.2,0-11.3,5.1-11.3,11.3c0,6.2,5.1,11.3,11.3,11.3c3.5,0,6.6-1.6,8.6-4l-1.7-1.9C177.9,50.8,175.4,52.1,172.6,52.1z">
+              </path>
+              <path class="st2"
+                d="M172.6,57c-7.6,0-13.7-6.2-13.7-13.7s6.2-13.7,13.7-13.7c3.9,0,7.5,1.7,10,4.3l0.8-0.9
+          	c-2.7-2.9-6.6-4.7-10.8-4.7c-8.3,0-15,6.7-15,15s6.7,15,15,15c4.4,0,8.4-1.9,11.1-5l-0.8-0.9C180.4,55.2,176.7,57,172.6,57z"></path>
+              <path class="st3" d="M172.1,61.4c-10,0-18.2-8.2-18.2-18.2c0-10,8.2-18.2,18.2-18.2c5.2,0,9.9,2.2,13.2,5.7l0.3-0.4
+          	c-3.4-3.6-8.2-5.8-13.5-5.8c-10.3,0-18.6,8.3-18.6,18.6c0,10.3,8.3,18.6,18.6,18.6c5.5,0,10.4-2.4,13.8-6.1l-0.3-0.4
+          	C182.3,59.1,177.5,61.4,172.1,61.4z"></path>
+              <path class="st4" d="M175,42.4c-0.4-1-1.3-1.7-2.4-1.7c-1.4,0-2.5,1.1-2.5,2.5c0,1.4,1.1,2.5,2.5,2.5c1.1,0,2.1-0.8,2.4-1.8
+          	c0.1-0.2,0.1-0.5,0.1-0.8C175.2,42.9,175.1,42.6,175,42.4z"></path>
+              <g>
+                <path class="st5" d="M190.9,28.8l1.5,0L195,33c0.2,0.4,0.5,1,0.5,1l0,0c0,0,0-0.8,0-1.3l0-3.9l1.5,0l0,7.5l-1.5,0l-2.6-4.1
+          		c-0.2-0.4-0.5-1-0.5-1h0c0,0,0,0.8,0,1.3l0,3.9l-1.5,0L190.9,28.8z"></path>
+                <path class="st5" d="M200.2,28.8l1.6,0l2.7,7.5l-1.6,0l-0.5-1.6l-2.7,0l-0.5,1.6l-1.5,0L200.2,28.8z M200,33.5l2,0l-0.7-2.2
+          		c-0.1-0.4-0.3-1.2-0.3-1.2h0c0,0-0.2,0.8-0.3,1.2L200,33.5z"></path>
+                <path class="st5" d="M203.7,28.8l6,0l0,1.3l-2.3,0l0,6.2l-1.5,0l0-6.2l-2.3,0L203.7,28.8z"></path>
+                <path class="st5" d="M210.5,28.7l1.5,0l0,7.5l-1.5,0L210.5,28.7z"></path>
+                <path class="st5" d="M212.9,32.5c0-2.2,1.4-3.9,3.6-3.9c2.2,0,3.6,1.7,3.6,3.9s-1.4,3.9-3.6,3.9C214.4,36.4,212.9,34.7,212.9,32.5z
+          		 M218.6,32.5c0-1.5-0.7-2.7-2.1-2.7c-1.4,0-2.1,1.2-2.1,2.7c0,1.5,0.7,2.7,2.1,2.6C217.9,35.1,218.6,33.9,218.6,32.5z">
+                </path>
+                <path class="st5" d="M221,28.7l1.5,0l2.5,4.2c0.2,0.4,0.5,1,0.5,1h0c0,0,0-0.8,0-1.3l0-3.9l1.5,0l0,7.5l-1.5,0L223,32
+          		c-0.2-0.4-0.5-1-0.5-1h0c0,0,0,0.8,0,1.3l0,3.9l-1.5,0L221,28.7z"></path>
+                <path class="st5" d="M230.2,28.6l1.6,0l2.7,7.5l-1.6,0l-0.5-1.6l-2.7,0l-0.5,1.6l-1.5,0L230.2,28.6z M230,33.4l2,0l-0.7-2.2
+          		c-0.1-0.4-0.3-1.2-0.3-1.2h0c0,0-0.2,0.8-0.3,1.2L230,33.4z"></path>
+                <path class="st5" d="M235.1,28.6l1.5,0l0,6.2l3.5,0l0,1.3l-5,0L235.1,28.6z"></path>
+                <path class="st5" d="M190.7,43.1c0-2.2,1.4-3.9,3.6-3.9c1.8,0,2.9,1.1,3.1,2.5l-1.5,0c-0.1-0.8-0.7-1.2-1.6-1.2c-1.4,0-2,1.2-2,2.7
+          		c0,1.5,0.8,2.6,2.1,2.6c0.9,0,1.5-0.5,1.6-1.3l1.5,0c0,0.7-0.3,1.3-0.8,1.8c-0.5,0.5-1.2,0.8-2.3,0.8
+          		C192.2,47,190.7,45.4,190.7,43.1z"></path>
+                <path class="st5" d="M199.7,43.9l-2.5-4.6l1.7,0l1.1,2.2c0.2,0.4,0.5,1.1,0.5,1.1h0c0,0,0.3-0.6,0.5-1.1l1.1-2.2l1.6,0l-2.5,4.6
+          		l0,2.9l-1.5,0L199.7,43.9z"></path>
+                <path class="st5" d="M204.4,39.3l3.4,0c0.8,0,1.4,0.2,1.8,0.5c0.4,0.4,0.6,0.8,0.6,1.4c0,0.8-0.5,1.3-1.2,1.5v0
+          		c0.8,0.2,1.4,0.9,1.4,1.9c0,0.7-0.2,1.2-0.7,1.6c-0.4,0.4-1.1,0.6-1.9,0.6l-3.4,0L204.4,39.3z M207.5,42.3c0.7,0,1.1-0.3,1.1-0.9
+          		c0-0.6-0.4-0.9-1.1-0.9l-1.7,0l0,1.8L207.5,42.3z M205.9,45.5l1.8,0c0.7,0,1.2-0.4,1.2-1c0-0.7-0.5-1.1-1.2-1.1l-1.7,0L205.9,45.5z
+          		"></path>
+                <path class="st5" d="M211.2,39.2l5.5,0l0,1.3l-4,0l0,1.7l3.5,0l0,1.2l-3.5,0l0,2l4,0l0,1.3l-5.6,0L211.2,39.2z">
+                </path>
+                <path class="st5" d="M217.7,39.2l3.4,0c1.4,0,2.4,0.8,2.4,2.1c0,0.9-0.4,1.6-1.4,1.8l0,0c0.7,0.2,1.1,0.6,1.2,1.5
+          		c0.1,1.1,0.1,1.9,0.3,2v0.1l-1.5,0c-0.2-0.1-0.2-0.9-0.3-1.7c-0.1-0.8-0.5-1.3-1.5-1.3l-1.2,0l0,3l-1.5,0L217.7,39.2z M219.3,42.5
+          		l1.6,0c0.8,0,1.2-0.4,1.2-1c0-0.6-0.4-1.1-1.2-1.1l-1.7,0L219.3,42.5z"></path>
+                <path class="st5" d="M224.3,44.3l1.5,0c0.1,0.9,0.6,1.3,1.7,1.3c0.8,0,1.5-0.3,1.5-1c0-0.7-0.7-0.9-1.9-1.1
+          		c-1.3-0.3-2.6-0.6-2.6-2.2c0-1.5,1.2-2.3,2.9-2.3c1.7,0,2.8,0.8,2.9,2.3l-1.5,0c-0.1-0.8-0.7-1.1-1.5-1.1c-0.8,0-1.4,0.4-1.4,0.9
+          		c0,0.6,0.5,0.8,1.6,1c1.5,0.3,2.8,0.7,2.8,2.3c0,1.5-1.2,2.4-2.9,2.4C225.5,46.8,224.3,45.9,224.3,44.3z"></path>
+                <path class="st5" d="M231.3,39.1l5.5,0l0,1.3l-4,0l0,1.7l3.5,0l0,1.2l-3.5,0l0,2l4,0l0,1.3l-5.6,0L231.3,39.1z">
+                </path>
+                <path class="st5" d="M237.4,42.9c0-2.2,1.4-3.9,3.6-3.9c1.8,0,2.9,1.1,3.1,2.5l-1.5,0c-0.1-0.8-0.7-1.2-1.6-1.2c-1.4,0-2,1.2-2,2.7
+          		c0,1.5,0.8,2.6,2.1,2.6c0.9,0,1.5-0.5,1.6-1.3l1.5,0c0,0.7-0.3,1.3-0.8,1.8c-0.5,0.5-1.2,0.8-2.3,0.8
+          		C238.9,46.8,237.4,45.1,237.4,42.9z"></path>
+                <path class="st5" d="M244.8,44.2l0-5.1l1.5,0l0,5.1c0,0.8,0.4,1.3,1.4,1.3c1,0,1.4-0.6,1.4-1.3l0-5.1l1.5,0l0,5.1
+          		c0,1.6-1,2.5-2.9,2.6C245.8,46.7,244.8,45.8,244.8,44.2z"></path>
+                <path class="st5" d="M251.7,39l3.4,0c1.4,0,2.4,0.8,2.4,2.1c0,0.9-0.4,1.6-1.4,1.8l0,0c0.7,0.2,1.1,0.6,1.2,1.5
+          		c0.1,1.1,0.1,1.9,0.3,2v0.1l-1.5,0c-0.2-0.1-0.2-0.9-0.3-1.7c-0.1-0.8-0.5-1.3-1.5-1.3l-1.2,0l0,3l-1.5,0L251.7,39z M253.3,42.3
+          		l1.6,0c0.8,0,1.2-0.4,1.2-1c0-0.6-0.4-1.1-1.2-1.1l-1.7,0L253.3,42.3z"></path>
+                <path class="st5" d="M258.6,39l1.5,0l0,7.5l-1.5,0L258.6,39z"></path>
+                <path class="st5" d="M260.9,39l6,0l0,1.3l-2.3,0l0,6.2l-1.5,0l0-6.2l-2.3,0L260.9,39z"></path>
+                <path class="st5" d="M269.8,43.6l-2.5-4.6l1.7,0l1.1,2.2c0.2,0.5,0.5,1.1,0.5,1.1l0,0c0,0,0.3-0.6,0.5-1.1l1.1-2.2l1.6,0l-2.5,4.6
+          		l0,2.9l-1.5,0L269.8,43.6z"></path>
+                <path class="st5" d="M190.9,53.6c0-2.2,1.3-3.9,3.5-3.9c1.8,0,2.8,1,3,2.4l-0.9,0c-0.2-0.9-0.9-1.6-2.1-1.6c-1.6,0-2.6,1.3-2.6,3.1
+          		c0,1.8,1,3.1,2.6,3.1c1.4,0,2.1-1,2.2-2.1l0.9,0c0,0.7-0.4,1.6-0.9,2.1c-0.5,0.5-1.3,0.8-2.2,0.8C192.3,57.5,190.9,55.8,190.9,53.6
+          		z"></path>
+                <path class="st5" d="M198.6,49.8l5.3,0l0,0.8l-4.4,0l0,2.4l4,0l0,0.8l-4,0l0,2.6l4.5,0l0,0.9l-5.4,0L198.6,49.8z">
+                </path>
+                <path class="st5" d="M205.1,49.8l1,0l3.4,5.2c0.3,0.4,0.6,1,0.6,1h0l0-6.2l0.9,0l0,7.5l-1,0l-3.5-5.2c-0.2-0.4-0.6-0.9-0.6-0.9h0
+          		l0,6.2l-0.9,0L205.1,49.8z"></path>
+                <path class="st5" d="M211.9,49.7l5.9,0l0,0.8l-2.5,0l0,6.7l-0.9,0l0-6.7l-2.5,0L211.9,49.7z"></path>
+                <path class="st5" d="M218.8,49.7l5.3,0l0,0.8l-4.4,0l0,2.4l4,0l0,0.8l-4,0l0,2.6l4.5,0l0,0.9l-5.4,0L218.8,49.7z">
+                </path>
+                <path class="st5" d="M225.4,49.7l3.5,0c1.3,0,2.2,0.8,2.2,2c0,0.9-0.4,1.6-1.3,1.9v0c0.8,0.3,1,0.8,1.1,1.9
+          		c0.1,1.2,0.2,1.5,0.4,1.6l0,0l-1,0c-0.2-0.1-0.2-0.4-0.3-1.7c-0.1-1.1-0.5-1.5-1.5-1.5l-2.1,0l0,3.2l-0.9,0L225.4,49.7z
+          		 M226.3,53.2l2.2,0c1,0,1.6-0.5,1.6-1.4c0-0.9-0.4-1.4-1.5-1.4l-2.3,0L226.3,53.2z"></path>
+                <path class="st5" d="M233.6,53.4c0-2.2,1.4-3.9,3.7-3.9s3.7,1.7,3.7,3.9c0,2.2-1.4,3.9-3.7,3.9S233.6,55.6,233.6,53.4z M240,53.3
+          		c0-1.8-1-3.1-2.7-3.1s-2.7,1.3-2.7,3.1s1,3.1,2.7,3.1S240,55.1,240,53.3z"></path>
+                <path class="st5" d="M242.1,49.6l5.1,0l0,0.8l-4.1,0l0,2.3l3.5,0l0,0.8l-3.5,0l0,3.5l-0.9,0L242.1,49.6z"></path>
+                <path class="st5" d="M249.8,49.5l5.3,0l0,0.8l-4.4,0l0,2.4l4,0l0,0.8l-4,0l0,2.6l4.5,0l0,0.9l-5.4,0L249.8,49.5z">
+                </path>
+                <path class="st5"
+                  d="M258.4,53.2l-2.4-3.7l1.1,0l1.9,3h0l1.9-3l1,0l-2.4,3.7L262,57l-1.1,0l-1.9-3.2h0l-2,3.2l-1.1,0L258.4,53.2z">
+                </path>
+                <path class="st5" d="M261.9,53.2c0-2.2,1.3-3.9,3.5-3.9c1.8,0,2.8,1,3,2.4l-0.9,0c-0.2-0.9-0.9-1.6-2.1-1.6c-1.6,0-2.6,1.3-2.6,3.1
+          		c0,1.8,1,3.1,2.6,3.1c1.4,0,2.1-1,2.2-2.1l0.9,0c0,0.7-0.4,1.6-0.9,2.1c-0.5,0.5-1.3,0.8-2.2,0.8C263.3,57.1,261.9,55.5,261.9,53.2
+          		z"></path>
+                <path class="st5" d="M269.6,49.5l5.3,0l0,0.8l-4.4,0l0,2.4l4,0l0,0.8l-4,0l0,2.6l4.5,0l0,0.9l-5.4,0L269.6,49.5z">
+                </path>
+                <path class="st5" d="M276.2,49.4l0.9,0l0,6.6l3.9,0l0,0.9l-4.9,0L276.2,49.4z"></path>
+                <path class="st5" d="M282,49.4l0.9,0l0,6.6l3.9,0l0,0.9l-4.9,0L282,49.4z"></path>
+                <path class="st5" d="M287.8,49.4l5.3,0l0,0.8l-4.4,0l0,2.4l4,0l0,0.8l-4,0l0,2.6l4.5,0l0,0.9l-5.4,0L287.8,49.4z">
+                </path>
+                <path class="st5" d="M294.3,49.3l1,0l3.4,5.2c0.3,0.4,0.6,1,0.6,1h0l0-6.2l0.9,0l0,7.5l-1,0l-3.5-5.2c-0.2-0.4-0.6-0.9-0.6-0.9h0
+          		l0,6.2l-0.9,0L294.3,49.3z"></path>
+                <path class="st5"
+                  d="M301.3,53.1c0-2.2,1.3-3.9,3.5-3.9c1.8,0,2.8,1,3,2.4l-0.9,0c-0.2-0.9-0.9-1.6-2.1-1.6c-1.6,0-2.6,1.3-2.6,3.1
+          		c0,1.8,1,3.1,2.6,3.1c1.4,0,2.1-1,2.2-2.1l0.9,0c0,0.7-0.4,1.6-0.9,2.1c-0.5,0.5-1.3,0.8-2.2,0.8C302.7,57,301.3,55.3,301.3,53.1z">
+                </path>
+                <path class="st5" d="M309,49.3l5.3,0l0,0.8l-4.4,0l0,2.4l4,0l0,0.8l-4,0l0,2.6l4.5,0l0,0.9l-5.4,0L309,49.3z"></path>
+              </g> 
+              <polyline class="st6" points="143.9,24.8 143.9,40 148.6,42.7 143.9,45.5 143.9,61.2 "></polyline>
+
+            </svg>
+          </a>
+-->
+          <a class="project-title" href="../index.html" style="padding-top:7px;padding-bottom:2px;margin-bottom:1px;">
+          Digital Identity Guidelines Implementation Resources
+          </a>
+          
+
+          <!-- Go to Homepage -->
+          <a class="project-page-link" href="../index.html">
+            <span class="fa fa-home" style="margin-right:4px;"></span>Home
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search" aria-label="Search" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p aria-level="2" class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../faqs/index.html">Frequently asked questions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html#sp-800-63-revision-4">SP 800-63 - Revision 4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html#sp-800-63a-identity-proofing-and-enrollment">SP 800-63A - Identity proofing and enrollment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html#sp-800-63b-authentication">SP 800-63B - Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html#sp-800-63c-federation">SP 800-63C - Federation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faqs/index.html#general-and-cross-volume">General and cross-volume</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../conformance/criteria.html">Conformance Criteria Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../conformance/criteria.html#conformance-criteria-structure">Conformance Criteria Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../conformance/criteria.html#conformance-criteria-v0-1-available-formats">Conformance Criteria v0.1 Available Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Digital Identity Risk Management Tool</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="app.html">DIRM Tool</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">User Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../scw/index.html">Subscriber Controlled Wallets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../scw/index.html#subscriber-controlled-wallet-model">Subscriber Controlled Wallet Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scw/index.html#characteristics-of-vdc">Characteristics of VDC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scw/index.html#real-world-examples-of-vdcs">Real World Examples of VDCs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scw/index.html#uses-in-nist-s-digital-identity-guidelines">Uses in NIST’s Digital Identity Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scw/index.html#nist-resources">NIST Resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scw/index.html#community-resources">Community Resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scw/index.html#footnotes">Footnotes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../authenticator/index.html">Authenticator Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../authenticator/index.html#community-resources">Community Resources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../account-recovery/index.html">Account Recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinars/index.html">Webinars</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../blogs/index.html">Blogs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../comments/index.html">Comments</a></li>
+</ul>
+
+        </div>
+        <br>
+        <br>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Digital Identity Guidelines Implementation Resources</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Digital Identity Risk Management Tool</a></li>
+      <li class="breadcrumb-item active">User Guide</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="user-guide">
+<h1>User Guide<a class="headerlink" href="#user-guide" title="Link to this heading"></a></h1>
+<p>A plain-language guide to completing your assessment and generating a Digital
+Identity Acceptance Statement (DIAS).</p>
+<section id="contents">
+<h2>Contents<a class="headerlink" href="#contents" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>What this tool does</p></li>
+<li><p>Before you start</p></li>
+<li><p>Workflow at a glance</p></li>
+<li><p>Step-by-step instructions</p></li>
+<li><p>Saving and reusing your work</p></li>
+<li><p>Quick tips for success</p></li>
+<li><p>Special note for federated systems</p></li>
+<li><p>Appendix A: Key terms</p></li>
+</ul>
+</section>
+<section id="notice">
+<h2>Notice<a class="headerlink" href="#notice" title="Link to this heading"></a></h2>
+<p>This is a beta version (V1.0) of a Digital Identity Risk Management (DIRM) tool, produced by
+the National Institute of Standards and Technology (NIST). In the spirit of continuous improvement,
+NIST is open to feedback for how to improve the tool to meet organizational needs. The tool uses
+built-in logic to suggest assurance levels appropriate to your system based on impact categories
+and potential harms. It does NOT supersede the normative requirements in NIST SP 800-63-4, Digital
+Identity Guidelines, but provides an interactive way to apply those requirements as you undertake
+your DIRM process. Organizations make the final decisions on assurance levels, compensating or
+supplemental controls, and how to appropriately mitigate digital identity risk. Using the DIRM tool
+does not imply that NIST is prescribing or requiring a given assurance level, baseline, or other
+requirements. The DIRM tool is simply there to facilitate organizational decision-making and risk management.</p>
+</section>
+<section id="what-this-tool-does">
+<h2>What this tool does<a class="headerlink" href="#what-this-tool-does" title="Link to this heading"></a></h2>
+<p>The DIRM Tool walks you through the digital identity risk management process
+in <a class="reference external" href="https://pages.nist.gov/800-63-4/sp800-63.html">NIST SP 800-63-4</a> to
+help you decide how strongly you need to verify identities, authenticate
+users, and handle federated logins for an online service. When you finish, it
+produces a DIAS that records your decisions, baseline assurance levels, and
+any tailoring.</p>
+<p>Everything stays in your browser. The tool does not upload your assessment to
+a backend service.</p>
+</section>
+<section id="before-you-start">
+<h2>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading"></a></h2>
+<p>Your DIRM is an exercise in enterprise risk management. It will benefit from a
+variety of stakeholder perspectives and should ideally be completed by a
+multi-disciplinary team. Use the optional <strong>Prepared by</strong> field to capture one
+or more names, titles, or roles that contributed to the assessment.</p>
+<p>Before you begin, it helps to gather:</p>
+<ul class="simple">
+<li><p>the service name and business owner</p></li>
+<li><p>the service mission and business objectives</p></li>
+<li><p>partner dependencies and any external service providers</p></li>
+<li><p>legal or regulatory requirements that shape the service</p></li>
+<li><p>existing privacy, cyber threat, or customer-experience risk assessments, or
+any previous DIAS materials</p></li>
+<li><p>the main user populations for the service</p></li>
+<li><p>a sense of what data users can access and what actions they can take</p></li>
+<li><p>any identity proofing, authentication, or federation constraints already
+known</p></li>
+</ul>
+</section>
+<section id="workflow-at-a-glance">
+<h2>Workflow at a glance<a class="headerlink" href="#workflow-at-a-glance" title="Link to this heading"></a></h2>
+<p>The tool has three main stages. Stage 2 repeats for each user group you
+create.</p>
+<p>The DIRM Tool is browser-based. Your edits are saved in that browser’s local
+storage on the current device, as reflected by the save status shown in the
+upper right of the tool. You can go back and edit your responses later if you
+reopen the tool in the same browser.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 72.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Stage</p></th>
+<th class="head"><p>What you do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Define the online service</p></td>
+<td><p>Describe the online service, its purpose, business context,
+dependencies, and current identity environment.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Assess each user group</p></td>
+<td><p>For each user group, complete the profile, identify impacted entities,
+assess potential impacts, and review or tailor the calculated
+assurance levels.</p></td>
+</tr>
+<tr class="row-even"><td><p>Generate the DIAS</p></td>
+<td><p>Review the assembled assessment and download or print the final DIAS.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="step-by-step-instructions">
+<h2>Step-by-step instructions<a class="headerlink" href="#step-by-step-instructions" title="Link to this heading"></a></h2>
+<p>From the welcome screen, we recommend popping the tool out, using the top right icon, for a full-page experience.</p>
+<section id="define-the-online-service">
+<span id="id1"></span><h3>Define the online service<a class="headerlink" href="#define-the-online-service" title="Link to this heading"></a></h3>
+<p>Click <cite>Get started →</cite>, then complete the <strong>Define the online service</strong> page.</p>
+<p>Required fields include:</p>
+<ul class="simple">
+<li><p>Online service name</p></li>
+<li><p>Business owner / unit</p></li>
+<li><p>Mission &amp; business objectives</p></li>
+</ul>
+<p>Optional but recommended fields include:</p>
+<ul class="simple">
+<li><p>Prepared by</p></li>
+<li><p>Partner dependencies</p></li>
+<li><p>Legal &amp; regulatory requirements</p></li>
+<li><p>Functionality &amp; data processed</p></li>
+<li><p>Preexisting identity tech / assessments</p></li>
+<li><p>Identity evidence availability</p></li>
+</ul>
+<p>The optional <strong>Prepared by</strong> field is flexible by design. You can enter a
+name, a role, multiple names, an office name, or leave it blank. If you enter
+a value, the DIAS will include a <strong>Prepared By</strong> line near the generation
+timestamp.</p>
+<figure class="align-center" id="id4">
+<img alt="Define the online service page in the DIRM Tool" class="no-scaled-link" src="../_images/dirm-guide-page3-image1.png" style="width: 900px;" />
+<figcaption>
+<p><span class="caption-number">Fig. 1 </span><span class="caption-text">Define the online service page.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>When this page is complete, click <strong>Next: User groups →</strong>.</p>
+</section>
+<section id="assess-each-user-group">
+<span id="id2"></span><h3>Assess each user group<a class="headerlink" href="#assess-each-user-group" title="Link to this heading"></a></h3>
+<p>The <strong>User groups</strong> page starts with one default group. Create a separate user
+group for each distinct population that should be assessed independently.
+Common examples include public applicants, beneficiaries, partner staff,
+internal administrators, or call-center staff.</p>
+<p>Use the row controls to:</p>
+<ul class="simple">
+<li><p><strong>Open →</strong> a group for assessment</p></li>
+<li><p>duplicate a group</p></li>
+<li><p>reorder groups</p></li>
+<li><p>delete a group</p></li>
+</ul>
+<p>Keep user groups separate when they have meaningfully different access,
+actions, risks, or real-world constraints. Different groups may require
+different assurance levels because their risk profiles can differ.</p>
+<figure class="align-center" id="id5">
+<img alt="User groups page in the DIRM Tool" class="no-scaled-link" src="../_images/dirm-guide-page4-image1.png" style="width: 900px;" />
+<figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">User groups page.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="for-each-user-group">
+<h4>For each user group<a class="headerlink" href="#for-each-user-group" title="Link to this heading"></a></h4>
+<p>When you open a group, the tool walks you through four substeps:</p>
+<ul class="simple">
+<li><p>User group profile</p></li>
+<li><p>Impacted entities</p></li>
+<li><p>Assess potential impacts</p></li>
+<li><p>Tailor assurance levels</p></li>
+</ul>
+<section id="user-group-profile">
+<h5>User group profile<a class="headerlink" href="#user-group-profile" title="Link to this heading"></a></h5>
+<p>On <strong>User group profile</strong>, describe who is in the group.</p>
+<p>Required fields:</p>
+<ul class="simple">
+<li><p>User group name</p></li>
+<li><p>Group description</p></li>
+</ul>
+<p>Optional but helpful fields:</p>
+<ul class="simple">
+<li><p>Available data</p></li>
+<li><p>Authorized actions</p></li>
+<li><p>Identity proofing</p></li>
+<li><p>Authentication</p></li>
+<li><p>Federation</p></li>
+</ul>
+<p>Use the constraints fields to describe real-world conditions such as shared
+devices, low digital literacy, lack of government ID, lack of smartphones, or
+trust-framework limitations. These do not block the assessment. They become
+useful inputs when you review or tailor the calculated assurance levels later.</p>
+</section>
+<section id="impacted-entities">
+<h5>Impacted entities<a class="headerlink" href="#impacted-entities" title="Link to this heading"></a></h5>
+<p>An impacted entity is not the same as a user group. A user group is the
+population you are assessing. An impacted entity is a person, organization, or
+population that could be harmed if access were misused.</p>
+<p>One user group can affect several impacted entities.</p>
+<p>Each group starts with two required impacted entities. The operating
+organization is prefilled from your service owner and objectives, and the end
+users of the service may also be prefilled based on entries elsewhere in the
+assessment:</p>
+<ul class="simple">
+<li><p>the operating organization</p></li>
+<li><p>the end users of the service</p></li>
+</ul>
+<p>Add others as needed, such as partner offices, service providers, downstream
+agencies, contractors, or the public. These entities become the rows in the
+impact matrix.</p>
+</section>
+<section id="assess-potential-impacts">
+<h5>Assess potential impacts<a class="headerlink" href="#assess-potential-impacts" title="Link to this heading"></a></h5>
+<p>On <strong>Assess potential impacts</strong>, start by answering the applicability
+questions using the tool’s wording:</p>
+<ol class="arabic simple">
+<li><p>Does this user group require or need to be offered an account or persistent
+access? <em>(Determines whether IAL/AAL are needed)</em></p></li>
+<li><p>Does this user group require validated personal information to execute
+transactions? <em>(Determines whether IAL applies)</em></p></li>
+<li><p>Will this user group be offered access to personal or protected
+information? <em>(Requires at least AAL2 per EO 13681)</em></p></li>
+<li><p>Will this user group authenticate using identity federation or Single
+Sign-On (SSO)? <em>(Determines whether FAL applies)</em></p></li>
+</ol>
+<p>If federation applies and the group’s assessed impact is high, the tool will
+also show the additional compromised-IdP assessment needed to determine
+whether <strong>FAL2</strong> or <strong>FAL3</strong> is appropriate.</p>
+<p>Then complete the impact matrix. For each impacted entity, score the five NIST
+impact categories:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 44.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Impact category</p></th>
+<th class="head"><p>Ask yourself…</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Degradation of mission delivery</p></td>
+<td><p>Could the service fail or become less effective?</p></td>
+</tr>
+<tr class="row-odd"><td><p>Damage to trust, standing, or reputation</p></td>
+<td><p>Would trust or standing be damaged?</p></td>
+</tr>
+<tr class="row-even"><td><p>Unauthorized access to information</p></td>
+<td><p>Could personal information, intellectual property, or sensitive
+records be exposed?</p></td>
+</tr>
+<tr class="row-odd"><td><p>Financial loss or liability</p></td>
+<td><p>Could there be fraud, lost assets, or liability?</p></td>
+</tr>
+<tr class="row-even"><td><p>Loss of life or danger to human safety, health, or environment</p></td>
+<td><p>Could people be physically harmed or exposed to dangerous conditions?</p></td>
+</tr>
+</tbody>
+</table>
+<p>Important details for this step:</p>
+<ul class="simple">
+<li><p>Every impact cell starts blank until you make a selection.</p></li>
+<li><p>For each cell, choose <strong>Low</strong>, <strong>Moderate</strong>, <strong>High</strong>, or <strong>N/A</strong>.</p></li>
+<li><p>Add a short narrative explaining the score.</p></li>
+<li><p>The tool uses the highest scored cell across the matrix — the
+<strong>high-water mark</strong> — to calculate the baseline <strong>IAL</strong>, <strong>AAL</strong>, and
+<strong>FAL</strong>.</p></li>
+</ul>
+<p>You cannot manually change the high-water mark in the DIAS. If you need a
+different assurance level, use <strong>Tailor IAL…</strong>, <strong>Tailor AAL…</strong>, or
+<strong>Tailor FAL…</strong>; the DIAS will show both the initial baseline and any tailored
+level.</p>
+<p>If all scored cells remain <strong>Low</strong>, the tool warns you before you continue so
+you can confirm that result reflects the true risk.</p>
+<figure class="align-center" id="id6">
+<img alt="Assess potential impacts page in the DIRM Tool" class="no-scaled-link" src="../_images/dirm-guide-page8-image1.png" style="width: 900px;" />
+<figcaption>
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">Assess potential impacts page.</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="tailor-assurance-levels">
+<h5>Tailor assurance levels<a class="headerlink" href="#tailor-assurance-levels" title="Link to this heading"></a></h5>
+<p>After the impact matrix is complete, the tool calculates a baseline for each
+applicable assurance level. Sometimes organizations may wish to modify, or tailor, the baseline as
+written to meet the unique needs of their system or organizational context. Tailoring provides a process
+to modify an initially assessed assurance level, implement compensating or supplemental controls, or
+modify selected controls, for example based on external discussion related to privacy, usability, and resilience.</p>
+<p>On <strong>Tailor assurance levels</strong>, first review the calculated baselines.</p>
+<p>If the baseline fits the group as-is, no further action is required for that
+volume.</p>
+<p>If you need to adjust it, click <strong>Tailor IAL…</strong>, <strong>Tailor AAL…</strong>, or
+<strong>Tailor FAL…</strong> to open the detailed tailoring view. There you can:</p>
+<ul class="simple">
+<li><p>change the assurance level up or down</p></li>
+<li><p>review each NIST requirement one by one</p></li>
+<li><p>mark requirements as <strong>Implement</strong>, <strong>Modify</strong>, <strong>Not Implemented</strong>, or
+leave them <strong>Undecided</strong></p></li>
+<li><p>document compensating controls, supplemental controls, and residual risk</p></li>
+<li><p>explain why a tailored level differs from the assessed baseline</p></li>
+</ul>
+<p>If you enable tailoring for an assurance level, any requirement left
+<strong>Undecided</strong> is treated as an error and will block DIAS generation until it
+is resolved.</p>
+<p>Use <strong>Mark all SHALL as Implement</strong> when it helps you accept the baseline’s
+mandatory requirements quickly, then adjust specific items as needed.</p>
+</section>
+</section>
+</section>
+<section id="generate-the-dias">
+<span id="id3"></span><h3>Generate the DIAS<a class="headerlink" href="#generate-the-dias" title="Link to this heading"></a></h3>
+<p>Return to <strong>User groups</strong> and complete each group you want included. The page
+shows a status indicator for each group so you can see whether it is complete,
+incomplete, or not started.</p>
+<p>When the groups are ready, go to <strong>Digital Identity Acceptance Statement
+(DIAS)</strong>.</p>
+<p>Before downloading the DIAS:</p>
+<ul class="simple">
+<li><p>fix any critical errors listed at the top of the page</p></li>
+<li><p>review any warnings that may need follow-up</p></li>
+<li><p>confirm the service context, group narratives, and tailoring explanations
+read clearly</p></li>
+<li><p>confirm the <strong>Prepared By</strong> entry appears if you intended to include it</p></li>
+</ul>
+<p>Use either of these actions:</p>
+<ul class="simple">
+<li><p><strong>⬇ Download PDF</strong></p></li>
+<li><p><strong>🖨 Print / Save as PDF</strong></p></li>
+</ul>
+</section>
+</section>
+<section id="saving-and-reusing-your-work">
+<h2>Saving and reusing your work<a class="headerlink" href="#saving-and-reusing-your-work" title="Link to this heading"></a></h2>
+<p>The tool stores your draft locally in the browser you are using.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 76.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Action</p></th>
+<th class="head"><p>How</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Auto-save</p></td>
+<td><p>Progress saves automatically in the same browser on the current device
+using local browser storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Back up / share</p></td>
+<td><p>Use <strong>Export JSON</strong> in the top banner to save a portable copy.</p></td>
+</tr>
+<tr class="row-even"><td><p>Resume later</p></td>
+<td><p>If you reopen the tool in the same browser on the same device, the
+latest saved version should already be loaded. Use <strong>Import…</strong> to load
+a previously exported JSON file, open another saved version, or
+continue work in a different browser or on a different device.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Start over</p></td>
+<td><p>Use <strong>Reset</strong> to erase local data. Export first if you might need it.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Important note: browser-based auto-save is convenient, but it is not a
+substitute for saving a portable copy. If you switch browsers or devices,
+clear local browser data, or need to share the work with someone else, export
+the assessment as JSON.</p>
+</section>
+<section id="quick-tips-for-success">
+<h2>Quick tips for success<a class="headerlink" href="#quick-tips-for-success" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Split user groups thoughtfully. Use one group per population with genuinely
+different access, actions, or risk.</p></li>
+<li><p>Write narratives. A short explanation beside each key decision makes the
+DIAS easier to review and defend.</p></li>
+<li><p>Review tailoring carefully. Tailoring is where constraints, implementation
+realities, compensating controls, and residual risk should be documented
+clearly.</p></li>
+<li><p>Use the built-in glossary. Underlined terms in the tool show helpful
+definitions.</p></li>
+<li><p>Export JSON regularly. It is the easiest way to back up work, share it, or
+build on a CSP’s prior assessment.</p></li>
+</ul>
+</section>
+<section id="special-note-for-federated-systems">
+<h2>Special note for federated systems<a class="headerlink" href="#special-note-for-federated-systems" title="Link to this heading"></a></h2>
+<p>For federated systems, a Credential Service Provider (CSP) conducts DIRM
+activities for its own system, but the Relying Party (RP) must also conduct
+DIRM and prepare a DIAS for any system that leverages that CSP.</p>
+<p>This means the RP assessment should coordinate with the CSP assessment and
+reflect any agreed trust-agreement items, including tailoring decisions that
+affect the RP’s use of the federated identity service.</p>
+<p>One practical way to do this in the NIST DIRM Tool is to ask the CSP for an
+exported assessment JSON file. The RP can then import that JSON, review it,
+and modify it as needed for the RP’s own service context, impacted entities,
+user populations, and residual risks.</p>
+</section>
+<section id="key-terms">
+<h2>Key terms<a class="headerlink" href="#key-terms" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Term</p></th>
+<th class="head"><p>What it means</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>IAL — Identity Assurance Level</p></td>
+<td><p>How confident you need to be that a user is who they claim to be
+during identity proofing.</p></td>
+</tr>
+<tr class="row-odd"><td><p>AAL — Authentication Assurance Level</p></td>
+<td><p>How strong the login or authentication needs to be.</p></td>
+</tr>
+<tr class="row-even"><td><p>FAL — Federation Assurance Level</p></td>
+<td><p>How strong the protections need to be when federation or single
+sign-on is used.</p></td>
+</tr>
+<tr class="row-odd"><td><p>User group</p></td>
+<td><p>A population of users with shared needs or characteristics that should
+be assessed together.</p></td>
+</tr>
+<tr class="row-even"><td><p>Impacted entities</p></td>
+<td><p>The individuals, organizations, communities, or populations that could
+be harmed if the identity system is compromised.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DIAS — Digital Identity Acceptance Statement</p></td>
+<td><p>The report the tool generates to document the assessment, baselines,
+tailoring, and residual risk narratives.</p></td>
+</tr>
+<tr class="row-even"><td><p>High-water mark</p></td>
+<td><p>The highest scored impact in the matrix; the tool uses it to derive the
+baseline assurance levels.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Supplemental controls</p></td>
+<td><p>Additional protections you add beyond the baseline requirements.</p></td>
+</tr>
+<tr class="row-even"><td><p>Compensating controls</p></td>
+<td><p>Alternative safeguards used when a baseline requirement is implemented
+differently.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Residual risk</p></td>
+<td><p>The risk that remains after safeguards and tailoring decisions have
+been applied.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>This guide covers the DIRM Tool implementation of NIST SP 800-63-4. The tool and this
+guide help document a digital identity risk-management process, but the authoritative
+requirements remain the official NIST SP 800-63-4 publications and your organization’s policies.</strong></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <div class="page-footer"><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="app.html" class="btn btn-neutral float-left" title="DIRM Tool" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../scw/index.html" class="btn btn-neutral float-right" title="Subscriber Controlled Wallets" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+</div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer class="nist-footer">
+  <div class="nist-footer__inner">
+    <div class="nist-footer__menu" role="navigation">
+      <ul>
+        <li class="nist-footer__menu-item">
+          <a href="https://www.nist.gov/privacy-policy">Site Privacy</a>
+        </li>
+        <li class="nist-footer__menu-item">
+          <a href="https://www.nist.gov/oism/accessibility">Accessibility</a>
+        </li>
+        <li class="nist-footer__menu-item">
+          <a href="https://www.nist.gov/privacy">Privacy Program</a>
+        </li>
+        <li class="nist-footer__menu-item">
+          <a href="https://www.nist.gov/oism/copyrights">Copyrights</a>
+        </li>
+        <li class="nist-footer__menu-item">
+          <a href="https://www.commerce.gov/vulnerability-disclosure-policy">Vulnerability Disclosure</a>
+        </li>
+        <li class="nist-footer__menu-item">
+          <a href="https://www.nist.gov/no-fear-act-policy">No Fear Act Policy</a>
+        </li>
+        <li class="nist-footer__menu-item">
+          <a href="https://www.nist.gov/foia">FOIA</a>
+        </li>
+        <li class="nist-footer__menu-item">
+          <a href="https://www.nist.gov/environmental-policy-statement">Environmental Policy</a>
+        </li>
+        <li class="nist-footer__menu-item ">
+          <a href="https://www.nist.gov/summary-report-scientific-integrity">Scientific Integrity</a>
+        </li>
+        <li class="nist-footer__menu-item ">
+          <a href="https://www.nist.gov/nist-information-quality-standards">Information Quality Standards</a>
+        </li>
+        <li class="nist-footer__menu-item">
+          <a href="https://www.commerce.gov/">Commerce.gov</a>
+        </li>
+        <li class="nist-footer__menu-item">
+          <a href="https://www.science.gov/">Science.gov</a>
+        </li>
+        <li class="nist-footer__menu-item">
+          <a href="https://www.usa.gov/">USA.gov</a>
+        </li>
+        <li class="nist-footer__menu-item">
+          <a href="https://vote.gov/">Vote.gov</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="nist-footer__logo">
+    <a href="https://www.nist.gov/" title="National Institute of Standards and Technology" class="nist-footer__logo-link" rel="home">
+      <img src="https://pages.nist.gov/nist-header-footer/images/nist_logo_brand_white.svg" alt="National Institute of Standards and Technology logo">
+    </a>
+  </div>
+</footer>
+  <script>
+    (function () {
+      document.addEventListener(
+        "click",
+        function (e) {
+          const current = e.target.closest(".rst-current-version");
+          if (!current) return;
+
+          const versions = document.querySelector(".rst-versions");
+          if (!versions) return;
+
+          versions.classList.toggle("shift-up");
+        },
+        true
+      );
+    })();
+  </script>
+  
+  <script>
+      window.themeCollapseNavigation = true;
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  <script async type="text/javascript" id="_fed_an_ua_tag"
+      src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=NIST&subagency=github&pua=UA-66610693-1&yt=true&exts=ppsx,pps,f90,sch,rtf,wrl,txz,m1v,xlsm,msi,xsd,f,tif,eps,mpg,xml,pl,xlt,c">
+  </script> 
+
+</body>
+</html>

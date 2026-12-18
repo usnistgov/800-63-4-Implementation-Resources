@@ -154,13 +154,17 @@
      background: white;
      color: var(--c-ink);
    }
+   /* The theme also strips the border from open (.expanded) sections. */
+   .wy-menu-vertical li.expanded > a { border-left: 3px solid transparent; }
    .wy-menu-vertical li.current > a,
    .wy-menu-vertical li.toctree-l1.current > a,
    .wy-menu-vertical li.on a {
      background: white;
      color: var(--c-primary);
      font-weight: 700;
-     border-left-color: var(--c-primary);
+     /* Full shorthand: the theme gives current items border: none, so a
+        colour alone left them with no accent and 3px left of siblings. */
+     border-left: 3px solid var(--c-primary);
    }
    .wy-menu-vertical p.caption {
      text-transform: uppercase;
@@ -172,8 +176,30 @@
      margin-bottom: 16px;
      font-family: var(--font-body);
    }
+   /* Theme 1.0.3 indents each level with li.toctree-lN > a; keep this
+      site's own steps (18 / 32 / 46px) at that specificity or higher. */
+   .wy-menu-vertical li.toctree-l1 > a { padding-left: 18px; }
    .wy-menu-vertical li.toctree-l2 a { padding-left: 32px; font-size: 13px; }
    .wy-menu-vertical li.toctree-l3 a { padding-left: 46px; font-size: 12.5px; color: var(--c-muted); }
+   /* Deeper levels keep stepping in (the l3 rule above reaches them too). */
+   .wy-menu-vertical li.toctree-l4 > a { padding-left: 60px; }
+   .wy-menu-vertical li.toctree-l5 > a { padding-left: 74px; }
+   /* Expand/collapse (+/-) buttons sit in the left padding, so a label
+      starts at its level's indent whether or not it has one. The theme
+      pulls its 24px button back only 1.2em, which pushed those labels
+      5-8px right of their siblings. left = level indent - 24px. */
+   .wy-menu-vertical li > a { position: relative; }
+   .wy-menu-vertical li > a > button.toctree-expand {
+     position: absolute;
+     top: 3px;                          /* centred on the first line */
+     left: -6px;
+     float: none;
+     margin: 0;
+   }
+   .wy-menu-vertical li.toctree-l2 > a > button.toctree-expand { left: 8px; }
+   .wy-menu-vertical li.toctree-l3 > a > button.toctree-expand { left: 22px; }
+   .wy-menu-vertical li.toctree-l4 > a > button.toctree-expand { left: 36px; }
+   .wy-menu-vertical li.toctree-l5 > a > button.toctree-expand { left: 50px; }
    
    /* ── Top mobile bar ───────────────────────────────────────── */
    .wy-nav-top {
@@ -229,7 +255,37 @@
    }
    .wy-breadcrumbs li { color: var(--c-muted); }
    .wy-breadcrumbs li a { color: var(--c-primary); }
-   .wy-breadcrumbs-aside { display: none; }   /* "view source" link clutter */
+   /* The right-hand slot only ever holds links we opt into (the theme's
+      pdf_url "View PDF" link; source links are off), so hide it when empty. */
+   .wy-breadcrumbs li.wy-breadcrumbs-aside:not(:has(a)) { display: none; }
+   .wy-breadcrumbs li.wy-breadcrumbs-aside { padding-top: 0; }
+   .wy-breadcrumbs li.wy-breadcrumbs-aside a { font-weight: 600; }
+   .wy-breadcrumbs .viewlink-separator { color: var(--c-muted); }
+   /* DIRM Tool page: full-screen and download icons at the right end of
+      the breadcrumb row (_templates/breadcrumbs.html). */
+   .wy-breadcrumbs > li.dirm-tool-links {
+     float: right;
+     display: inline-flex;
+     gap: 6px;
+     padding-top: 0;
+   }
+   .wy-breadcrumbs li.dirm-tool-links a {
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     width: 30px;
+     height: 30px;
+     border-radius: 6px;
+     font-size: 16px;
+     text-decoration: none;
+   }
+   .wy-breadcrumbs li.dirm-tool-links a:hover,
+   .wy-breadcrumbs li.dirm-tool-links a:focus-visible {
+     background: var(--c-primary-100);
+   }
+   @media print {
+     .wy-breadcrumbs li.dirm-tool-links { display: none; }
+   }
    
    /* The actual doc body inside the content wrapper */
    .rst-content { padding: 28px 32px 36px; }
@@ -349,7 +405,42 @@
      vertical-align: top;
    }
    .rst-content table.docutils tr:last-child td { border-bottom: 0; }
-   
+
+   /* ── Kaltura video (.. kaltura-video::) ──────────────────── */
+   /* The theme sizes the player with height: clamp(18rem, 56vw, 35rem),
+      which in this site's narrower column letterboxes the video heavily
+      (645x560 on desktop, 262x288 on a phone). Keep it 16:9 instead. */
+   .rst-content .kaltura-video-player {
+     height: auto;
+     aspect-ratio: 16 / 9;
+   }
+
+   /* ── Glossary (.. glossary::) ────────────────────────────── */
+   /* Theme 1.0.x draws glossaries as striped blocks with 3em padding;
+      bring them in line with this site's bordered, rounded cards. */
+   .rst-content dl.glossary {
+     border: 1px solid var(--c-line);
+     border-radius: 10px;
+     overflow: hidden;
+   }
+   .rst-content dl.glossary dt {
+     padding: 16px 20px 0;
+     border-top: 1px solid var(--c-line-soft);
+     font-family: var(--font-head);
+     font-size: 15px;
+     font-weight: 700;
+     color: var(--c-ink);
+   }
+   .rst-content dl.glossary dt:first-of-type { border-top: 0; }
+   .rst-content dl.glossary dd {
+     margin: 0;
+     padding: 6px 20px 16px;
+   }
+   .rst-content dl.glossary dt:nth-of-type(odd),
+   .rst-content dl.glossary dd:nth-of-type(odd) {
+     background-color: var(--c-surface-2);
+   }
+
    /* ── Code blocks ─────────────────────────────────────────── */
    .rst-content code, .rst-content tt {
      font-family: var(--font-mono);
@@ -405,6 +496,9 @@
      font-size: 16px;
      color: var(--c-ink-soft);
      line-height: 1.55;
+   }
+   .sphx-hero .lede.dirm-lede {
+     max-width: none;
    }
    .sphx-hero .badge {
      display: inline-block;
@@ -1293,12 +1387,22 @@
        display: flex;
        flex-direction: column;
      }
-     body.wy-body-for-nav > .wy-grid-for-nav {
+     /* Comment capture (pages with ":comments: on") wraps every child of
+        <body> in Annotator's .annotator-wrapper, so the same layout has to
+        apply one level down. */
+     body.wy-body-for-nav > .annotator-wrapper {
+       flex: 1 0 auto;
+       display: flex;
+       flex-direction: column;
+     }
+     body.wy-body-for-nav > .wy-grid-for-nav,
+     body.wy-body-for-nav > .annotator-wrapper > .wy-grid-for-nav {
        position: relative !important;   /* override theme's absolute */
        height: auto !important;         /* override theme's 100% */
        flex: 1 0 auto;
      }
-     body.wy-body-for-nav > .nist-footer {
+     body.wy-body-for-nav > .nist-footer,
+     body.wy-body-for-nav > .annotator-wrapper > .nist-footer {
        flex-shrink: 0;
        max-width: none !important;      /* override theme's 1000px */
        width: 100%;
@@ -1309,12 +1413,14 @@
 
    /* ── Mobile ───────────────────────────────────────────────── */
    @media screen and (max-width: 768px) {
-     body.wy-body-for-nav > .wy-grid-for-nav {
+     body.wy-body-for-nav > .wy-grid-for-nav,
+     body.wy-body-for-nav > .annotator-wrapper > .wy-grid-for-nav {
        position: relative !important;   /* put grid in-flow so footer follows */
        height: auto !important;
        min-height: calc(100vh - 45px);  /* 45px = fixed NIST header height */
      }
-     body.wy-body-for-nav > .nist-footer {
+     body.wy-body-for-nav > .nist-footer,
+     body.wy-body-for-nav > .annotator-wrapper > .nist-footer {
        max-width: none !important;
        width: 100%;
        position: relative;
@@ -1370,3 +1476,195 @@
        font-size: 22px;
      }
    }
+
+   /* ── DIRM Tool embed (dirm/index.rst) ─────────────────────── */
+   /* The tool's own banner carries the title, so keep the page h1 for
+      the document outline and screen readers but hide it visually. */
+   .rst-content section:has(> .dirm-embed) > h1 {
+     position: absolute;
+     width: 1px;
+     height: 1px;
+     margin: -1px;
+     padding: 0;
+     overflow: hidden;
+     clip: rect(0 0 0 0);
+     white-space: nowrap;
+     border: 0;
+   }
+   .dirm-embed {
+     margin: 0 0 8px;
+   }
+   /* The theme sets body,html{overflow-x:hidden}, which turns <body> into
+      a scroll container that never scrolls, so position: sticky inside the
+      page (the tool's glossary search bar) never sticks. clip still cuts
+      off sideways overflow without making a scroll container. */
+   html:has(dirm-tool),
+   body:has(dirm-tool) {
+     overflow-x: clip;
+   }
+   /* hidden also made <body> its own block formatting context; clip does
+      not, so on phones (where <body> isn't the flex column used on
+      desktop) .wy-grid-for-nav's 45px top margin collapsed through it and
+      pushed the fixed NIST header 45px down. flow-root restores that. */
+   body:has(dirm-tool) {
+     display: flow-root;
+   }
+   dirm-tool {
+     display: block;
+     min-height: 60vh;              /* until the module script has loaded */
+     /* Room for the fixed 45px NIST header: the tool uses it for its
+        modal and sticky glossary search, and when it scrolls itself
+        back into view on each step change. */
+     --dirm-top-inset: 45px;
+     scroll-margin-top: 53px;
+   }
+   /* Printing (the DIAS "Print / Save as PDF" button) should give just
+      the tool; it hides its own controls when printing. */
+   @media print {
+     body:has(dirm-tool) .nist-header,
+     body:has(dirm-tool) .nist-footer,
+     body:has(dirm-tool) .wy-nav-side,
+     body:has(dirm-tool) .wy-nav-top,
+     body:has(dirm-tool) .wy-breadcrumbs,
+     body:has(dirm-tool) .rst-footer-buttons,
+     body:has(dirm-tool) footer {
+       display: none !important;
+     }
+     body:has(dirm-tool) .wy-nav-content-wrap { margin-left: 0 !important; }
+     body:has(dirm-tool) .wy-nav-content,
+     body:has(dirm-tool) .rst-content { padding: 0 !important; max-width: none !important; }
+   }
+   /* On phones the theme's 24px + 32px side padding leaves the tool about
+      260px wide; give this page's column back most of that room. */
+   @media screen and (max-width: 768px) {
+     .wy-nav-content:has(.dirm-embed) {
+       padding-left: 0;
+       padding-right: 0;
+     }
+     .rst-content:has(.dirm-embed) {
+       padding-left: 12px;
+       padding-right: 12px;
+     }
+   }
+
+/* Account recovery page */
+.account-recovery-intro-card,
+.account-recovery-summary-card,
+.account-recovery-method-card,
+.account-recovery-example-grid .sd-card.account-recovery-example-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.account-recovery-intro-card,
+.account-recovery-summary-card {
+  padding: 18px 22px;
+  margin: 0 0 18px;
+}
+.account-recovery-intro-card {
+  border-left: 4px solid var(--c-primary);
+  background: var(--c-surface-2);
+}
+.account-recovery-summary-card {
+  border-left: 4px solid var(--c-accent);
+  background: var(--c-surface-2);
+}
+.account-recovery-intro-card .sd-card-body,
+.account-recovery-summary-card .sd-card-body,
+.account-recovery-method-card .sd-card-body,
+.account-recovery-example-grid .sd-card.account-recovery-example-card .sd-card-body {
+  padding: 0;
+}
+.account-recovery-intro-card p,
+.account-recovery-summary-card p,
+.account-recovery-method-card p,
+.account-recovery-method-card p.sd-card-text,
+.account-recovery-example-grid .sd-card.account-recovery-example-card p,
+.account-recovery-example-grid .sd-card.account-recovery-example-card p.sd-card-text,
+.account-recovery-example-grid .sd-card.account-recovery-example-card li {
+  color: var(--c-ink-soft);
+}
+.account-recovery-method-card {
+  margin: 0 0 18px;
+  padding: 18px 22px;
+}
+.account-recovery-method-card .sd-card-header {
+  background: transparent;
+  border: 0;
+  padding: 0 0 14px;
+}
+.account-recovery-method-card .sd-card-header p.sd-card-text:last-child {
+  color: var(--c-ink);
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+.account-recovery-method-saved { border-top: 4px solid #2b82c9; }
+.account-recovery-method-issued { border-top: 4px solid #2f9e44; }
+.account-recovery-method-contacts { border-top: 4px solid #f08c00; }
+.account-recovery-method-proofing { border-top: 4px solid #7950f2; }
+.account-recovery-method-layout {
+  align-items: center;
+  display: flex;
+  gap: 28px;
+}
+.account-recovery-method-text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.account-recovery-method-text p:last-child {
+  margin-bottom: 0;
+}
+.account-recovery-method-visual {
+  flex: 0 0 320px;
+  margin: 0;
+}
+.account-recovery-method-visual p {
+  margin: 0;
+}
+.account-recovery-method-image {
+  border: 1px solid var(--c-line);
+  border-radius: 12px;
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 320px;
+}
+.account-recovery-example-grid {
+  margin: 8px 0 20px;
+}
+.account-recovery-example-grid .sd-card.account-recovery-example-card {
+  height: 100%;
+  padding: 16px 18px;
+}
+.account-recovery-example-grid .sd-card.account-recovery-example-card .sd-card-header,
+.account-recovery-example-grid .sd-card.account-recovery-example-card .sd-card-body {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.account-recovery-example-grid .sd-card.account-recovery-example-card .sd-card-header p.sd-card-text:last-child {
+  color: var(--c-ink);
+  font-family: var(--font-head);
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+.account-recovery-example-grid .sd-card.account-recovery-example-card ul {
+  margin-bottom: 0;
+}
+@media (max-width: 900px) {
+  .account-recovery-method-layout {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .account-recovery-method-visual {
+    flex-basis: auto;
+    width: 100%;
+  }
+  .account-recovery-method-image {
+    width: min(320px, 100%);
+  }
+}

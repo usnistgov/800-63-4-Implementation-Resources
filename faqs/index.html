@@ -16,12 +16,46 @@
     
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Frequently asked questions &mdash; Digital Identity Guidelines Implementation Resources  documentation</title>
+  
+  
+  
+  
+  
+  
+
+  
+
+  <meta name="dcterms.title" content="Frequently asked questions">
+  
+
+  
+
+  
+
+  
+  
+  <meta name="dcterms.language" scheme="DCTERMS.RFC1766" content="EN-US">
+
+  <meta name="citation_title" content="Frequently asked questions">
+  
+  
+  
+  
+  <meta name="citation_language" content="en">
+  
+
+  
+
+  
+  
+
+  
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=29363509" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=04e341b8" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_collapse.css?v=226d88b4" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
       <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-2.3.0/datatables.min.css" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fe35a5e2" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2746071f" />
 
   <link rel="stylesheet" href="../_static/css/datatables.min.css">
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
@@ -34,13 +68,13 @@
       <script src="https://cdn.datatables.net/v/dt/dt-2.3.0/datatables.min.js"></script>
       <script src="../_static/activate_datatables.js"></script>
       <script src="../_static/main.js?v=7dcb6183"></script>
+
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/d3.min.js"></script>
     <script src="../_static/js/mermaid.min.js"></script>
     <script>
-      // Configure and let Mermaid auto-run when DOM is ready
       window.addEventListener('DOMContentLoaded', () => {
-        mermaid.initialize({startOnLoad: true,securityLevel: 'loose'});
+        mermaid.initialize({startOnLoad: true, securityLevel: 'loose'});
       });
     </script>
     <script src="../_static/js/datatables.min.js"></script>
@@ -53,29 +87,35 @@
     
     <script>
     document.addEventListener('DOMContentLoaded', function () {
-      // only run on pages that have: .. meta::  :comments: on
       if (!document.querySelector('meta[name="comments"][content="on"]')) return;
 
       var base = "../_static/";
 
-      // load CSS
       var css = document.createElement('link');
       css.rel = 'stylesheet';
       css.href = base + 'css/annotator.min.css';
       document.head.appendChild(css);
 
-      // load annotator, then our capture script
-      var a = document.createElement('script');
-      a.src = base + 'js/annotator-full.min.js';
-      a.onload = function () {
+      function loadCommentCapture() {
         var c = document.createElement('script');
         c.src = base + 'js/comment-capture.js';
-        c.setAttribute('data-email', "feedback@example.com");
+        c.setAttribute('data-email', "dig-comments@nist.gov");
         c.setAttribute('data-site-name', "Digital Identity Guidelines Implementation Resources");
         c.setAttribute('data-subject', "[Doc review] Digital Identity Guidelines Implementation Resources — {N} comments");
         c.setAttribute('data-static-base', base);
+        c.setAttribute('data-export-html', "true");
+        c.setAttribute('data-export-csv', "true");
         document.body.appendChild(c);
-      };
+      }
+
+      if (window.Annotator) {
+        loadCommentCapture();
+        return;
+      }
+
+      var a = document.createElement('script');
+      a.src = base + 'js/annotator-full.min.js';
+      a.onload = loadCommentCapture;
       document.body.appendChild(a);
     });
     </script>
@@ -114,7 +154,7 @@
     </header>
   
   <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side"">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search">
 
@@ -299,7 +339,7 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+              <p aria-level="2" class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Frequently asked questions</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#sp-800-63-revision-4">SP 800-63 - Revision 4</a></li>
@@ -314,7 +354,12 @@
 <li class="toctree-l2"><a class="reference internal" href="../conformance/criteria.html#conformance-criteria-v0-1-available-formats">Conformance Criteria v0.1 Available Formats</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../dirm/index.html">Digital Identity Risk Management Tool</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dirm/index.html">Digital Identity Risk Management Tool</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dirm/index.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dirm/app.html">DIRM Tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dirm/guide.html">User Guide</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../scw/index.html">Subscriber Controlled Wallets</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../scw/index.html#subscriber-controlled-wallet-model">Subscriber Controlled Wallet Model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scw/index.html#characteristics-of-vdc">Characteristics of VDC</a></li>
@@ -329,6 +374,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../authenticator/index.html#community-resources">Community Resources</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../account-recovery/index.html">Account Recovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../webinars/index.html">Webinars</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../blogs/index.html">Blogs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../comments/index.html">Comments</a></li>
@@ -375,7 +421,7 @@ or pick a volume below.</p>
 <span id="sp-800-63"></span><h2>SP 800-63 - Revision 4<a class="headerlink" href="#sp-800-63-revision-4" title="Link to this heading"></a></h2>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="50d87f32-e80c-4d7a-99f6-96c71122503a" name="50d87f32-e80c-4d7a-99f6-96c71122503a" type="checkbox"><label class="sphinx_collapse__label" for="50d87f32-e80c-4d7a-99f6-96c71122503a"><i class="sphinx_collapse__icon"></i>Does a CSP have to perform a Digital Identity Risk Management (DIRM) process?</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="de7b3f24-a6a4-48a8-91d4-0699a7277c4e" name="de7b3f24-a6a4-48a8-91d4-0699a7277c4e" type="checkbox"><label class="sphinx_collapse__label" for="de7b3f24-a6a4-48a8-91d4-0699a7277c4e"><i class="sphinx_collapse__icon"></i>Does a CSP have to perform a Digital Identity Risk Management (DIRM) process?</label><div class="sphinx_collapse__content docutils">
 <p><strong>A:</strong> CSPs and IdPs are expected to offer services at assurance levels that are requested by the RPs they serve. However, CSPs and IdPs that choose to deviate from this guideline or augment their services (including when supplemental or compensating controls are added) are expected to conduct an abbreviated digital identity risk assessment and document their modifications in a Digital Identity Acceptance Statement (DIAS) that is provided to RPs (see Sec. 3.4.4).</p>
 <p>RPs use the DIAS provided by a CSP or IdP to determine whether the xALs offered as well as any tailoring and related deviations are acceptable for the intended functionality of RP’s online service and the user populations that it serves.</p>
 </div>
@@ -383,7 +429,7 @@ or pick a volume below.</p>
 </div>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="6cba4a44-5c18-4af8-b17b-289ae2b11a1a" name="6cba4a44-5c18-4af8-b17b-289ae2b11a1a" type="checkbox"><label class="sphinx_collapse__label" for="6cba4a44-5c18-4af8-b17b-289ae2b11a1a"><i class="sphinx_collapse__icon"></i>How do we ensure that tailoring of the xALs and related controls does not adversely impact interoperability between CSPs and RPs?</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="ef02f756-ba33-4715-816c-c9f5f392147f" name="ef02f756-ba33-4715-816c-c9f5f392147f" type="checkbox"><label class="sphinx_collapse__label" for="ef02f756-ba33-4715-816c-c9f5f392147f"><i class="sphinx_collapse__icon"></i>How do we ensure that tailoring of the xALs and related controls does not adversely impact interoperability between CSPs and RPs?</label><div class="sphinx_collapse__content docutils">
 <p><strong>A:</strong> When CSPs and IdPs tailor the xALs for the services they offer or otherwise deviate from the normative guidance, they are expected to prepare a DIAS to document their claimed xALs, related controls, and rationale for any deviations from normative guidance. This should include all supplemental and compensating controls that are implemented. As a result, DIASs can serve as a starting point for trust agreements and risk-based decision-making when RPs are considering entering a federated relationship with CSPs.</p>
 <p>Tailoring is a common practice already used by most agencies. NIST SP 800-63-4 provides a framework, structure, and output to help agencies apply and document tailoring consistently. This allows agencies to meet the security, privacy, and customer experience needs of the services, populations, and use cases they support, while providing a clear starting point for federation determinations.</p>
 </div>
@@ -391,7 +437,7 @@ or pick a volume below.</p>
 </div>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="3a4d53fa-9bdb-4ab9-811b-6434be90027f" name="3a4d53fa-9bdb-4ab9-811b-6434be90027f" type="checkbox"><label class="sphinx_collapse__label" for="3a4d53fa-9bdb-4ab9-811b-6434be90027f"><i class="sphinx_collapse__icon"></i>What metrics should we focus on for continuous monitoring and fraud prevention?</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="dd1b9ab8-c156-483b-83a2-b98b4d0d755a" name="dd1b9ab8-c156-483b-83a2-b98b4d0d755a" type="checkbox"><label class="sphinx_collapse__label" for="dd1b9ab8-c156-483b-83a2-b98b4d0d755a"><i class="sphinx_collapse__icon"></i>What metrics should we focus on for continuous monitoring and fraud prevention?</label><div class="sphinx_collapse__content docutils">
 <p><strong>A:</strong> See Table 4. Performance Metrics in the NIST SP 800-63-4 base volume for recommended metrics. As part of a continuous evaluation and improvement program, these metrics can be used as is, tailored, or supplemented as determined appropriate for the given organization or use cases. It is also worth noting that organizations may require internal discussions, approvals, and governance to access the data as it may not all reside with a single source or organization. What metrics are collected, what performance thresholds are set, and reporting mechanisms (e.g., automated v. manual) should all be part of each organization’s plan to implement and mature an continuous improvement program.</p>
 </div>
 </div>
@@ -401,7 +447,7 @@ or pick a volume below.</p>
 <span id="sp-800-63a"></span><h2>SP 800-63A - Identity proofing and enrollment<a class="headerlink" href="#sp-800-63a-identity-proofing-and-enrollment" title="Link to this heading"></a></h2>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="75a7585a-cdd9-4db8-97d8-1ec75ce91b00" name="75a7585a-cdd9-4db8-97d8-1ec75ce91b00" type="checkbox"><label class="sphinx_collapse__label" for="75a7585a-cdd9-4db8-97d8-1ec75ce91b00"><i class="sphinx_collapse__icon"></i>What are core attributes and what should a CSP consider when determining its set of core attributes? Why doesn't NIST provide a list of minimum required core attributes?</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="90d9da37-74de-4095-86e9-f5b8e9751be4" name="90d9da37-74de-4095-86e9-f5b8e9751be4" type="checkbox"><label class="sphinx_collapse__label" for="90d9da37-74de-4095-86e9-f5b8e9751be4"><i class="sphinx_collapse__icon"></i>What are core attributes and what should a CSP consider when determining its set of core attributes? Why doesn't NIST provide a list of minimum required core attributes?</label><div class="sphinx_collapse__content docutils">
 <p><strong>A:</strong> Revision 4 of SP 800-63A introduces the concept of core attributes and defines them as
 “the set of identity attributes that the CSP has determined and documented to be required for
 identity proofing and [to] provide services.” This provided a mechanism to allow for CSPs and
@@ -438,32 +484,74 @@ be its core attributes must do so in alignment with the privacy requirements pro
 </div>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="cddde677-9e1f-4f95-9ee4-6267822b9fcc" name="cddde677-9e1f-4f95-9ee4-6267822b9fcc" type="checkbox"><label class="sphinx_collapse__label" for="cddde677-9e1f-4f95-9ee4-6267822b9fcc"><i class="sphinx_collapse__icon"></i>What is the difference between authoritative and credible sources? What are some examples of authoritative and credible sources?</label><div class="sphinx_collapse__content docutils">
-<p><strong>A:</strong> Authoritative sources are organizations that issue evidence and attributes, or
-third-party organizations that have direct access to the issuing source of such evidence and
-associated attributes. Direct access implies that a non-issuing source have access to up-to-date
-attributes and status information about evidence.</p>
-<p>Examples of authoritative sources of identity evidence are state DMVs for driver’s licenses,
-The US State Department of Passports, and SSA for Social Security Numbers and associated data.
-Examples of authoritative sources that are not issuers but maintain direct access to issuing
-source data include:</p>
+<input class="sphinx_collapse__input" id="5496f59a-a576-4e9c-8557-30ae4524fc99" name="5496f59a-a576-4e9c-8557-30ae4524fc99" type="checkbox"><label class="sphinx_collapse__label" for="5496f59a-a576-4e9c-8557-30ae4524fc99"><i class="sphinx_collapse__icon"></i>What is the difference between authoritative and credible sources? What are some examples of authoritative and credible sources?</label><div class="sphinx_collapse__content docutils">
+<p><strong>A:</strong> The distinction between <strong>authoritative sources</strong> and <strong>credible sources</strong> depends on
+their relationship to the original issuing entity of the data, how they ensure the accuracy of
+their data, and their regulatory environment. <strong>Authoritative sources</strong> are the direct keepers
+of the primary record, whereas <strong>credible sources</strong> act as reliable validators that use
+multi-source correlation or trace their data back to those primary records.</p>
+<p><strong>1. Authoritative Sources</strong></p>
+<p>An <strong>authoritative source</strong> is either the <strong>original issuing source</strong> of the identity evidence
+or attributes, or an entity that has <strong>direct access</strong> to the information maintained by those
+issuing sources [NIST SP 800-63A-4, Sec. 2.4.2.4].</p>
 <ul class="simple">
-<li><p>The American Association of Motor Vehicle Administrators (AAMVA) whose License Data
-Verification System (DLDV) provides mediated access to participating state DMV data.</p></li>
-<li><p>Entities that participate in the Social Security Administrations Electronic Consent Based
-Social Security Number Verification program. Such organizations can query the SSA’s data set
-directly for social security number data.</p></li>
+<li><p><strong>Trust &amp; Traceability:</strong> They provide a very high degree of confidence because they
+represent the origin of the records or data [NIST SP 800-63A-4 Glossary. Authoritative
+source definition].</p></li>
+<li><p><strong>Examples:</strong> The Social Security Administration (SSA) for Social Security numbers, state
+departments of motor vehicles (DMVs) for driver’s license data, the American Association of
+Motor Vehicle Administrators’ Driver’s License Data Verification (DLDV) Service (which acts
+as an authoritative gateway by directly checking against DMV records), or entities that
+participate in SSA’s Electronic Consent Based Social Security Number Verification program
+(such organizations can query the SSA’s data set directly for SSN data).</p></li>
 </ul>
-<p>A credible source has access to attribute information that can be traced to an authoritative
-source or maintains identity attribute information obtained from multiple sources that is
-correlated for accuracy, consistency, and currency. Examples of credible sources include credit
-bureaus, such as TransUnion, Equifax, and Experian, and data services such as LexisNexis.</p>
+<p><strong>2. Credible Sources</strong></p>
+<p>A <strong>credible source</strong> is an entity that can provide, or confirm the authenticity, accuracy, and
+currency of, identity evidence and attribute information but does <strong>not</strong> have a direct
+pipeline to the issuing source [NIST SP 800-63A-4, Sec. 2.4.2.4].</p>
+<ul class="simple">
+<li><p><strong>Trust &amp; Traceability:</strong> Instead of accessing the issuer’s data set, they validate
+attributes using information that can be traced back to an authoritative source [NIST SP
+800-63A-4 Glossary. Credible source definition]. Alternatively, they aggregate identity data
+from multiple independent sources and correlate it to check for accuracy, consistency, and
+currency. They are typically private sector or commercial entities subject to strict
+regulatory oversight.</p></li>
+<li><p><strong>Examples:</strong> Credit bureaus such as TransUnion or Equifax, financial reporting
+organizations governed by the Fair Credit Reporting Act (FCRA), or data services such as
+LexisNexis that leverage large data sets to validate core attributes.</p></li>
+</ul>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 1 </span><span class="caption-text">Authoritative vs. Credible Sources</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Relationship to issuing entity</p></th>
+<th class="head"><p>Trust &amp; Traceability</p></th>
+<th class="head"><p>Regulatory environment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Authoritative Source</p></td>
+<td><p>Is the original issuing source or has direct access to the information maintained by
+those issuing sources.</p></td>
+<td><p>Originators of the evidence or data and have direct access to the databases that
+maintain that information.</p></td>
+<td><p>Subject to strict federal and/or state regulations.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Credible Source</p></td>
+<td><p>Can provide identity evidence and attribute information or confirm its accuracy but is
+not an original issuer and does not have direct access to the issuer’s database.</p></td>
+<td><p>Information is cross-referenced against commercial databases that aggregate and
+correlate data across multiple sources.</p></td>
+<td><p>Subject to strict federal and/or state regulations.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="843d8fc2-60af-4cac-a5be-3fbcdc02018b" name="843d8fc2-60af-4cac-a5be-3fbcdc02018b" type="checkbox"><label class="sphinx_collapse__label" for="843d8fc2-60af-4cac-a5be-3fbcdc02018b"><i class="sphinx_collapse__icon"></i>Must CSPs offer Trusted Referee services to be certified?</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="95c75b51-5ddc-4c56-805b-83b73af852ee" name="95c75b51-5ddc-4c56-805b-83b73af852ee" type="checkbox"><label class="sphinx_collapse__label" for="95c75b51-5ddc-4c56-805b-83b73af852ee"><i class="sphinx_collapse__icon"></i>Must CSPs offer Trusted Referee services to be certified?</label><div class="sphinx_collapse__content docutils">
 <p><strong>A:</strong> First, NIST does not run or operate a certification program, and the final version of
 the Digital Identity Guidelines only recommends that CSPs offer Trusted Referee services.
 Trusted Referees represent a critical capability that helps deal with the inevitable exception
@@ -487,7 +575,7 @@ including Trusted Referee services.</p>
 <span id="sp-800-63b"></span><h2>SP 800-63B - Authentication<a class="headerlink" href="#sp-800-63b-authentication" title="Link to this heading"></a></h2>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="89ef3c3a-4eeb-4e17-a3c1-7296d07f402a" name="89ef3c3a-4eeb-4e17-a3c1-7296d07f402a" type="checkbox"><label class="sphinx_collapse__label" for="89ef3c3a-4eeb-4e17-a3c1-7296d07f402a"><i class="sphinx_collapse__icon"></i>What are the important new password requirements in SP 800-63B-4?</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="a99763ee-7e6d-4a3a-963b-cd8939d2a4dd" name="a99763ee-7e6d-4a3a-963b-cd8939d2a4dd" type="checkbox"><label class="sphinx_collapse__label" for="a99763ee-7e6d-4a3a-963b-cd8939d2a4dd"><i class="sphinx_collapse__icon"></i>What are the important new password requirements in SP 800-63B-4?</label><div class="sphinx_collapse__content docutils">
 <p><strong>A:</strong> As compared with the requirements for passwords (referred to as memorized secrets) in
 the previous document revision (SP 800-63B), the following new requirements have been included:</p>
 <ul class="simple">
@@ -508,7 +596,7 @@ encouraged.</p></li>
 </div>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="b8b29107-8559-4fe6-b2dc-f27042b5f55c" name="b8b29107-8559-4fe6-b2dc-f27042b5f55c" type="checkbox"><label class="sphinx_collapse__label" for="b8b29107-8559-4fe6-b2dc-f27042b5f55c"><i class="sphinx_collapse__icon"></i>What is the guideline's position on the use of password managers?</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="fbc1feb3-eb68-4249-ba5d-4c784ce397cd" name="fbc1feb3-eb68-4249-ba5d-4c784ce397cd" type="checkbox"><label class="sphinx_collapse__label" for="fbc1feb3-eb68-4249-ba5d-4c784ce397cd"><i class="sphinx_collapse__icon"></i>What is the guideline's position on the use of password managers?</label><div class="sphinx_collapse__content docutils">
 <p><strong>A:</strong> SP 800-63B-4 requires verifiers to allow the use of password managers and autofill
 functionality. The use of well-designed password managers encourages the use of complex
 passwords that are unique to each service, providing protection against password guessing,
@@ -522,7 +610,7 @@ passwords.</p>
 </div>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="36b56b8f-5cb0-4efb-a993-761d5976a1ea" name="36b56b8f-5cb0-4efb-a993-761d5976a1ea" type="checkbox"><label class="sphinx_collapse__label" for="36b56b8f-5cb0-4efb-a993-761d5976a1ea"><i class="sphinx_collapse__icon"></i>What are activation factors?</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="1b73eadc-7a18-4945-9357-42f2f3691884" name="1b73eadc-7a18-4945-9357-42f2f3691884" type="checkbox"><label class="sphinx_collapse__label" for="1b73eadc-7a18-4945-9357-42f2f3691884"><i class="sphinx_collapse__icon"></i>What are activation factors?</label><div class="sphinx_collapse__content docutils">
 <p><strong>A:</strong> Activation factors are a new concept in SP 800-63B-4. An activation factor is a second
 authentication factor that is locally verified on the authenticator or endpoint (e.g., your
 phone). When successfully verified, the activation factor provides access to an authentication
@@ -538,7 +626,7 @@ example they can be substantially shorter (4 characters rather than 8 or 15).</p
 </div>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="d568373b-71d6-497f-adbc-6956365a5d2d" name="d568373b-71d6-497f-adbc-6956365a5d2d" type="checkbox"><label class="sphinx_collapse__label" for="d568373b-71d6-497f-adbc-6956365a5d2d"><i class="sphinx_collapse__icon"></i>What are the requirements for activation factors?</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="83f5adf7-ead6-4b76-a935-4d35b3caa796" name="83f5adf7-ead6-4b76-a935-4d35b3caa796" type="checkbox"><label class="sphinx_collapse__label" for="83f5adf7-ead6-4b76-a935-4d35b3caa796"><i class="sphinx_collapse__icon"></i>What are the requirements for activation factors?</label><div class="sphinx_collapse__content docutils">
 <p><strong>A:</strong> Activation secrets are required to be at least four characters in length but are
 encouraged to be at least six characters. Because of the shorter minimum length as compared with
 passwords, a maximum of only ten consecutive incorrect entries of the activation secret are
@@ -550,12 +638,41 @@ attacks.</p>
 </div>
 </div>
 </div>
+<div class="question docutils container">
+<div class="sphinx_collapse docutils">
+<input class="sphinx_collapse__input" id="f7a5b877-7766-4092-bb3c-9ba083eee777" name="f7a5b877-7766-4092-bb3c-9ba083eee777" type="checkbox"><label class="sphinx_collapse__label" for="f7a5b877-7766-4092-bb3c-9ba083eee777"><i class="sphinx_collapse__icon"></i>How have reauthentication requirements changed between SP 800-63B and SP 800-63B-4?</label><div class="sphinx_collapse__content docutils">
+<p><strong>A:</strong> SP 800-63B, part of the former SP 800-63-3 document suite, had specific timing requirements
+for reauthentication of ongoing authenticated sessions. Reauthentication was required more frequently
+for sessions authenticated at higher AALs and for sessions that had not observed recent activity.
+The rationale for these requirements is to limit the opportunity for an attacker to exploit an active
+session by means such as stealing a device in use or taking over a session where the authenticated
+user has stepped away. It also limits the opportunity for attackers to exploit an attack such
+as “pass-the-cookies” where the attacker can obtain session secrets.</p>
+<p>NIST received several comments that such fixed reauthentication times do not serve some usage
+situations well. For example, user endpoints in restricted areas, where the threat of
+passer-by attackers is minimal, should not suffer the usability impact of frequent reauthentication.
+Other compensating controls that might be used to extend reauthentication timeouts include the
+use of <a class="reference external" href="https://w3c.github.io/webappsec-dbsc/">Device Bound Session Credentials</a> to mitigate the exfiltration of session credentials such
+as cookies and mobile device management to control inactivity timeouts at the device level. Session
+analytics to detect potential fraud may also be considered as a mitigating factor to extend reauthentication.</p>
+<p>Accordingly, SP 800-63B-4 has adopted a considerably more flexible set of reauthentication requirements.
+Agencies are now required to establish and document specific reauthentication timeouts based on risk-based
+decisions. There is no longer a “one size fits all” approach to reauthentication requirements,
+although recommended timeouts are provided in the description of each AAL. The sole exception to this
+is that the overall timeout at AAL3 must not be greater than 12 hours.</p>
+<p>SP 800-63B-4 Sec. 5.2 also defines specific terminology for reauthentication timeouts as overall
+timeouts and inactivity timeouts. It also clarifies the role of the identity provider (IdP) and
+the relying party (RP) in reauthentication when federated authentication is used, making the
+relying party authoritative as to when a timeout has expired.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="sp-800-63c-federation">
 <span id="sp-800-63c"></span><h2>SP 800-63C - Federation<a class="headerlink" href="#sp-800-63c-federation" title="Link to this heading"></a></h2>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="55494a61-e2ee-4547-aa8a-9b0851d7bb4f" name="55494a61-e2ee-4547-aa8a-9b0851d7bb4f" type="checkbox"><label class="sphinx_collapse__label" for="55494a61-e2ee-4547-aa8a-9b0851d7bb4f"><i class="sphinx_collapse__icon"></i>What is the difference between Holder-of-Key and Bound Authenticators?</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="eb22abb3-5b61-447d-b9c9-4052e48d81d3" name="eb22abb3-5b61-447d-b9c9-4052e48d81d3" type="checkbox"><label class="sphinx_collapse__label" for="eb22abb3-5b61-447d-b9c9-4052e48d81d3"><i class="sphinx_collapse__icon"></i>What is the difference between Holder-of-Key and Bound Authenticators?</label><div class="sphinx_collapse__content docutils">
 <p><strong>A:</strong> A Holder-of-Key (HoK) assertion uses a single cryptographic authenticator known to both
 the Identity Provider (IdP) and the Relying Party (RP), whereas a Bound Authenticator is managed
 and verified solely by the RP.</p>
@@ -577,7 +694,7 @@ proves possession of that authenticator to the RP when accessing a resource that
 </div>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="4995a8b3-00f1-45c8-bf0d-3ae1693c9624" name="4995a8b3-00f1-45c8-bf0d-3ae1693c9624" type="checkbox"><label class="sphinx_collapse__label" for="4995a8b3-00f1-45c8-bf0d-3ae1693c9624"><i class="sphinx_collapse__icon"></i>Is PIV login FAL3?</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="5b0982ef-230d-4764-8a09-0df8ccd6396b" name="5b0982ef-230d-4764-8a09-0df8ccd6396b" type="checkbox"><label class="sphinx_collapse__label" for="5b0982ef-230d-4764-8a09-0df8ccd6396b"><i class="sphinx_collapse__icon"></i>Is PIV login FAL3?</label><div class="sphinx_collapse__content docutils">
 <p><strong>A:</strong> No, PIV credentials are used for direct authentication, so on their own, do not meet the
 requirements for federated login. To create a federated assertion that utilizes a PIV Card, the
 PIV can be used to authenticate to an Identity Provider (IdP), which then creates a unique and
@@ -594,7 +711,7 @@ only for the highest risk category of transactions.</p>
 </div>
 <div class="question docutils container">
 <div class="sphinx_collapse docutils">
-<input class="sphinx_collapse__input" id="5d5cb440-d121-4659-b581-2a7bb43eb023" name="5d5cb440-d121-4659-b581-2a7bb43eb023" type="checkbox"><label class="sphinx_collapse__label" for="5d5cb440-d121-4659-b581-2a7bb43eb023"><i class="sphinx_collapse__icon"></i>Can an mDL be used as a credential? If so, what are the IALs, AALs, and FALs for an mDL?</label><div class="sphinx_collapse__content docutils">
+<input class="sphinx_collapse__input" id="525dcbfd-07db-49b2-a38a-c005e2856476" name="525dcbfd-07db-49b2-a38a-c005e2856476" type="checkbox"><label class="sphinx_collapse__label" for="525dcbfd-07db-49b2-a38a-c005e2856476"><i class="sphinx_collapse__icon"></i>Can an mDL be used as a credential? If so, what are the IALs, AALs, and FALs for an mDL?</label><div class="sphinx_collapse__content docutils">
 <p><strong>A:</strong> Yes, an mDL can be used as a credential when presented over a federation protocol, with
 xALs that vary depending on use case and circumstances.</p>
 <p>NIST SP 800-63-4 introduces a new federation model, subscriber-controlled wallets. The CSP
@@ -694,18 +811,33 @@ vary depending on the application and ecosystem in which it is used.</p>
   </div>
 </footer>
   <script>
-      // expose collapse_navigation theme option to runtime JS so theme scripts can
-      // decide whether to expand first-level toctree entries automatically.
+    (function () {
+      document.addEventListener(
+        "click",
+        function (e) {
+          const current = e.target.closest(".rst-current-version");
+          if (!current) return;
+
+          const versions = document.querySelector(".rst-versions");
+          if (!versions) return;
+
+          versions.classList.toggle("shift-up");
+        },
+        true
+      );
+    })();
+  </script>
+  
+  <script>
       window.themeCollapseNavigation = true;
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
 
-    <!-- Old DAP UA tag -->
-    <script async type="text/javascript" id="_fed_an_ua_tag"
-        src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=NIST&subagency=github&pua=UA-66610693-1&yt=true&exts=ppsx,pps,f90,sch,rtf,wrl,txz,m1v,xlsm,msi,xsd,f,tif,eps,mpg,xml,pl,xlt,c">
-    </script> 
+  <script async type="text/javascript" id="_fed_an_ua_tag"
+      src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=NIST&subagency=github&pua=UA-66610693-1&yt=true&exts=ppsx,pps,f90,sch,rtf,wrl,txz,m1v,xlsm,msi,xsd,f,tif,eps,mpg,xml,pl,xlt,c">
+  </script> 
 
 </body>
 </html>

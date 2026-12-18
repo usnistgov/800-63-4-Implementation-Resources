@@ -16,12 +16,46 @@
     
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Authenticator Examples &mdash; Digital Identity Guidelines Implementation Resources  documentation</title>
+  
+  
+  
+  
+  
+  
+
+  
+
+  <meta name="dcterms.title" content="Authenticator Examples">
+  
+
+  
+
+  
+
+  
+  
+  <meta name="dcterms.language" scheme="DCTERMS.RFC1766" content="EN-US">
+
+  <meta name="citation_title" content="Authenticator Examples">
+  
+  
+  
+  
+  <meta name="citation_language" content="en">
+  
+
+  
+
+  
+  
+
+  
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=29363509" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=04e341b8" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx_collapse.css?v=226d88b4" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
       <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-2.3.0/datatables.min.css" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fe35a5e2" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2746071f" />
 
   <link rel="stylesheet" href="../_static/css/datatables.min.css">
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
@@ -34,13 +68,13 @@
       <script src="https://cdn.datatables.net/v/dt/dt-2.3.0/datatables.min.js"></script>
       <script src="../_static/activate_datatables.js"></script>
       <script src="../_static/main.js?v=7dcb6183"></script>
+
     <script src="../_static/js/theme.js"></script>
     <script src="../_static/js/d3.min.js"></script>
     <script src="../_static/js/mermaid.min.js"></script>
     <script>
-      // Configure and let Mermaid auto-run when DOM is ready
       window.addEventListener('DOMContentLoaded', () => {
-        mermaid.initialize({startOnLoad: true,securityLevel: 'loose'});
+        mermaid.initialize({startOnLoad: true, securityLevel: 'loose'});
       });
     </script>
     <script src="../_static/js/datatables.min.js"></script>
@@ -53,35 +87,41 @@
     
     <script>
     document.addEventListener('DOMContentLoaded', function () {
-      // only run on pages that have: .. meta::  :comments: on
       if (!document.querySelector('meta[name="comments"][content="on"]')) return;
 
       var base = "../_static/";
 
-      // load CSS
       var css = document.createElement('link');
       css.rel = 'stylesheet';
       css.href = base + 'css/annotator.min.css';
       document.head.appendChild(css);
 
-      // load annotator, then our capture script
-      var a = document.createElement('script');
-      a.src = base + 'js/annotator-full.min.js';
-      a.onload = function () {
+      function loadCommentCapture() {
         var c = document.createElement('script');
         c.src = base + 'js/comment-capture.js';
-        c.setAttribute('data-email', "feedback@example.com");
+        c.setAttribute('data-email', "dig-comments@nist.gov");
         c.setAttribute('data-site-name', "Digital Identity Guidelines Implementation Resources");
         c.setAttribute('data-subject', "[Doc review] Digital Identity Guidelines Implementation Resources — {N} comments");
         c.setAttribute('data-static-base', base);
+        c.setAttribute('data-export-html', "true");
+        c.setAttribute('data-export-csv', "true");
         document.body.appendChild(c);
-      };
+      }
+
+      if (window.Annotator) {
+        loadCommentCapture();
+        return;
+      }
+
+      var a = document.createElement('script');
+      a.src = base + 'js/annotator-full.min.js';
+      a.onload = loadCommentCapture;
       document.body.appendChild(a);
     });
     </script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Webinars" href="../webinars/index.html" />
+    <link rel="next" title="Account Recovery" href="../account-recovery/index.html" />
     <link rel="prev" title="Subscriber Controlled Wallets" href="../scw/index.html" /> 
 </head>
 
@@ -114,7 +154,7 @@
     </header>
   
   <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side"">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search">
 
@@ -299,7 +339,7 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+              <p aria-level="2" class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../faqs/index.html">Frequently asked questions</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../faqs/index.html#sp-800-63-revision-4">SP 800-63 - Revision 4</a></li>
@@ -314,7 +354,12 @@
 <li class="toctree-l2"><a class="reference internal" href="../conformance/criteria.html#conformance-criteria-v0-1-available-formats">Conformance Criteria v0.1 Available Formats</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../dirm/index.html">Digital Identity Risk Management Tool</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dirm/index.html">Digital Identity Risk Management Tool</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dirm/index.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dirm/app.html">DIRM Tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dirm/guide.html">User Guide</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../scw/index.html">Subscriber Controlled Wallets</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../scw/index.html#subscriber-controlled-wallet-model">Subscriber Controlled Wallet Model</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scw/index.html#characteristics-of-vdc">Characteristics of VDC</a></li>
@@ -329,6 +374,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#community-resources">Community Resources</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../account-recovery/index.html">Account Recovery</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../webinars/index.html">Webinars</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../blogs/index.html">Blogs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../comments/index.html">Comments</a></li>
@@ -488,7 +534,7 @@
           </div>
           <div class="page-footer"><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../scw/index.html" class="btn btn-neutral float-left" title="Subscriber Controlled Wallets" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../webinars/index.html" class="btn btn-neutral float-right" title="Webinars" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../account-recovery/index.html" class="btn btn-neutral float-right" title="Account Recovery" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
@@ -557,18 +603,33 @@
   </div>
 </footer>
   <script>
-      // expose collapse_navigation theme option to runtime JS so theme scripts can
-      // decide whether to expand first-level toctree entries automatically.
+    (function () {
+      document.addEventListener(
+        "click",
+        function (e) {
+          const current = e.target.closest(".rst-current-version");
+          if (!current) return;
+
+          const versions = document.querySelector(".rst-versions");
+          if (!versions) return;
+
+          versions.classList.toggle("shift-up");
+        },
+        true
+      );
+    })();
+  </script>
+  
+  <script>
       window.themeCollapseNavigation = true;
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
 
-    <!-- Old DAP UA tag -->
-    <script async type="text/javascript" id="_fed_an_ua_tag"
-        src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=NIST&subagency=github&pua=UA-66610693-1&yt=true&exts=ppsx,pps,f90,sch,rtf,wrl,txz,m1v,xlsm,msi,xsd,f,tif,eps,mpg,xml,pl,xlt,c">
-    </script> 
+  <script async type="text/javascript" id="_fed_an_ua_tag"
+      src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=NIST&subagency=github&pua=UA-66610693-1&yt=true&exts=ppsx,pps,f90,sch,rtf,wrl,txz,m1v,xlsm,msi,xsd,f,tif,eps,mpg,xml,pl,xlt,c">
+  </script> 
 
 </body>
 </html>
