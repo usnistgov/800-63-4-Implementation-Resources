@@ -15,7 +15,7 @@ colorama==0.4.6
 cryptography==50.0.2
 cssutils==2.11.1
 dict2css==0.3.0.post1
-docutils==0.21.2
+docutils==0.23.1
 domdf-python-tools==3.10.0
 filelock==4.0.7
 h11==0.16.0
